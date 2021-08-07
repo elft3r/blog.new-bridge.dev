@@ -36,4 +36,4 @@ permalink:      /:year-:month-:day/:title
 paginate:       5
 
 # Excludes
-exclude: [ Makefile, README.md ]
+exclude: [ Makefile, README.md, Gemfile, Gemfile.lock, tale.gemspec ]
