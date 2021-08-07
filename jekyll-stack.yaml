@@ -27,6 +27,7 @@ services:
       restart_policy:
         condition: on-failure
       labels:
+        - "traefik.enable=true"
         - "traefik.http.routers.blog-new-bridge.rule=Host(`blog.new-bridge.dev`)"
         - "traefik.http.routers.blog-new-bridge.tls=true"
         - "traefik.docker.network=traefik"
