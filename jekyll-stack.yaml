@@ -28,8 +28,9 @@ services:
         condition: on-failure
       labels:
         - "traefik.enable=true"
-        - "traefik.http.routers.blog-new-bridge.rule=Host(`blog.new-bridge.dev`)"
+        - "traefik.http.routers.blog-new-bridge.rule=Host(`new-bridge.dev`, `blog.new-bridge.dev`)"
         - "traefik.http.routers.blog-new-bridge.tls=true"
+        - "traefik.http.routers.blog-new-bridge.tls.certresolver=letsencrypt"
         - "traefik.docker.network=traefik"
         - "traefik.http.services.blog-new-bridge.loadbalancer.server.port=4000"
     networks:
