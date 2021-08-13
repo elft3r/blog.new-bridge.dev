@@ -1,7 +1,9 @@
-FROM ruby:2-alpine
+FROM ruby:3.0-slim
 
-RUN apk add --no-cache build-base gcc bash cmake git
-RUN gem install bundler rake jekyll
+RUN apt update \
+    && apt -y install build-essential gcc bash cmake git
+RUN gem update --sytem \
+    && gem install bundler rake jekyll
 
 EXPOSE 4000
 
