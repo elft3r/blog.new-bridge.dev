@@ -67,7 +67,7 @@ jobs:
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
 
-deploy:
+  deploy:
     name: Deploy blog.new-bridge.dev Stack
     needs: build-and-push-image
     runs-on: self-hosted
