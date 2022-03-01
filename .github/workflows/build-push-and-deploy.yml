@@ -1,5 +1,5 @@
 ---
-name: Build and Push Image
+name: Build, Push and Deploy
 
 on:
   pull_request:
@@ -66,3 +66,15 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
+
+deploy:
+    name: Deploy blog.new-bridge.dev Stack
+    needs: build-and-push-image
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      - name: Deploy blog.new-bridge.dev Stack
+        run: |
+          docker stack deploy -c jekyll-stack.yml blog-new-bridge
