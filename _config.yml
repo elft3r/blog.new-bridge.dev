@@ -30,6 +30,7 @@ plugins:
   - jekyll-feed
   - jekyll-paginate
   - jemoji
+  - webrick
 
 # Permalinks
 permalink:      /:year-:month-:day/:title
