@@ -1,6 +1,6 @@
 # Site settings
-title: new bridge developer blog
-description: "The new bridge developer blog"
+title: new-bridge devops blog
+description: "The new-bridge blog about software development, operations, and all things DevOps."
 baseurl: ""
 url: "https://blog.new-bridge.dev"
 
