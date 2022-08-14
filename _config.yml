@@ -1,29 +1,30 @@
 # Site settings
-title:          new bridge developer blog
-description:    "The new bridge developer blog"
-baseurl:        ""
-url:            "https://blog.new-bridge.dev"
+title: new bridge developer blog
+description: "The new bridge developer blog"
+baseurl: ""
+url: "https://blog.new-bridge.dev"
 
 # Author
 author:
-  name:         Jochen
-  url:          https://blog.new-bridge.dev
-  email:        jochen.zehnder@gmail.com
-  xing:         Jochen_Zehnder
-  linkedin:     jochen-zehnder-5b750252
-  slideshare:   JochenZehnder
-  github:       elft3r
-  twitter:      elft3r
+  name: Jochen
+  url: https://blog.new-bridge.dev
+  email: jochen.zehnder@gmail.com
+  xing: Jochen_Zehnder
+  linkedin: jochen-zehnder-5b750252
+  slideshare: JochenZehnder
+  github: elft3r
+  twitter: elft3r
+  youtube: JochenZehnder
 
 # Build settings
-markdown:       kramdown
+markdown: kramdown
 include:
   - _pages
 
 # Assets
 sass:
-  sass_dir:     _sass
-  style:        compressed
+  sass_dir: _sass
+  style: compressed
 
 # Gems
 plugins:
@@ -33,8 +34,8 @@ plugins:
   - webrick
 
 # Permalinks
-permalink:      /:year-:month-:day/:title
-paginate:       5
+permalink: /:year-:month-:day/:title
+paginate: 5
 
 # Excludes
-exclude: [ Makefile, README.md, Gemfile, Gemfile.lock, tale.gemspec ]
+exclude: [Makefile, README.md, Gemfile, Gemfile.lock, tale.gemspec]
