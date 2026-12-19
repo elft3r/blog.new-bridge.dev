@@ -1,4 +1,5 @@
 // Dark/light toggle. Without a stored choice the site follows the system setting.
+// The icon (moon in light mode, sun in dark mode) is switched by CSS.
 (function () {
   var button = document.querySelector('.theme-toggle');
   if (!button) return;
@@ -11,9 +12,10 @@
 
   function render() {
     var dark = current() === 'dark';
-    button.textContent = dark ? 'Light' : 'Dark';
+    var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
     button.setAttribute('aria-pressed', String(dark));
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
   }
 
   button.addEventListener('click', function () {

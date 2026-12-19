@@ -9,8 +9,7 @@ _I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).
 You can find the original blog
 [here](https://blog.56k.cloud/how-to-perform-development-inside-a-container-using-visual-studio-code-remote-containers/)._
 
-![VS Code Remote-Containers](remote-containers-1.png)
-_VS Code Remote-Containers_
+![VS Code Remote-Containers](remote-containers-1.png "VS Code Remote-Containers")
 
 I joined 56K.Cloud in February, after having worked as a software developer for
 several years. I always try to make the lives easier for everybody involved in
@@ -52,8 +51,7 @@ Palette_. You can either use the shortcut or the green button in the bottom left
 corner to open it. In the popup, search for _Remote-Containers_ and select _Open
 Folder in Container..._
 
-![VS Code Command Palette](vs-code-cmd-palette-remote-containers.png)
-_VS Code Command Palette_
+![VS Code Command Palette](vs-code-cmd-palette-remote-containers.png "VS Code Command Palette")
 
 In the next popup, you have to select the folder which you want to open in the
 container. For this folder, you then need to _Add the Development Container
@@ -62,8 +60,7 @@ configurations. In my case, I selected the _Jekyll_ configuration. After that,
 VS Code starts building the container image and opens the folder in the
 container.
 
-![Add Development Container Configuration Files](vs-code-add-dev-container-config-file.png)
-_Add Development Container Configuration Files_
+![Add Development Container Configuration Files](vs-code-add-dev-container-config-file.png "Add Development Container Configuration Files")
 
 If you now have a look at the _Explorer_ you can see, that there is a new folder
 called `.devcontainer`. In my case, it added two files. The `Dockerfile`

@@ -30,8 +30,7 @@ content of your website to this folder. The screenshot below shows an example
 folder structure. There you can see that all the content of the website is in
 the `wwwroot`-folder.
 
-![IIS Website folder structure](vs-code-iis-website-explorer.png)
-_IIS Website folder structure_
+![IIS Website folder structure](vs-code-iis-website-explorer.png "IIS Website folder structure")
 
 Besides the content of your website, all you need is a `Dockerfile` with only
 two lines of code:
@@ -60,8 +59,7 @@ Now you can access the website in your favorite browser with the URL
 Containers to start. This means you have to wait a bit until the website appears
 in your browser.
 
-![Screenshot of the Website running on IIS in a Docker Container](website-on-iis-in-docker.png)
-_Screenshot of the Website running on IIS in a Docker Container_
+![Screenshot of the Website running on IIS in a Docker Container](website-on-iis-in-docker.png "Screenshot of the Website running on IIS in a Docker Container")
 
 You can extend this approach, to also add all the required configurations to the
 `Dockerfile`. This allows you to track all the changes in your version control

@@ -1,6 +1,11 @@
 {{- $img := partial "img.html" (dict "page" .Page "src" .Destination "alt" .PlainText) }}
-{{- with .Title -}}
-<figure>{{ $img }}<figcaption>{{ . }}</figcaption></figure>
+{{- if .IsBlock -}}
+<figure>
+  {{ $img }}
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
 {{- else -}}
 {{ $img }}
 {{- end -}}

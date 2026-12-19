@@ -44,6 +44,10 @@ enableRobotsTXT = true
 [services.rss]
   limit = 20
 
+[markup.goldmark.parser]
+  # Standalone images become <figure> blocks instead of being wrapped in <p>
+  wrapStandAloneImageWithinParagraph = false
+
 [markup.highlight]
   noClasses = false
 

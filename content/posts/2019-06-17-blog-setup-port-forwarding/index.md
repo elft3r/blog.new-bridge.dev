@@ -72,8 +72,7 @@ the packets of a request will be passed in the correct order to the
 application. Whereas, the first one makes no guarantees whether the request
 will arrive at the application.
 
-![Port forwarding Configuration](port-forwarding.png)
-_Port forwarding configuration of my router_
+![Port forwarding Configuration](port-forwarding.png "Port forwarding configuration of my router")
 
 With these configurations on the router, all requests for my blog end up at
 the server that is hosting the blog. In my next post I will focus on the
