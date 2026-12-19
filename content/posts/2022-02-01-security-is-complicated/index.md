@@ -3,6 +3,8 @@ title: "Security is complicated! Or is it actually?"
 date: 2022-02-01
 slug: security-is-complicated
 author: "Jochen"
+description: "How we automated CIS-compliant AWS infrastructure with Gruntwork, Infrastructure as Code and GitHub Actions."
+tags: [aws, security, iac, ci-cd]
 ---
 
 _I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).

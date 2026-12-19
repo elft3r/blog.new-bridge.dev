@@ -3,6 +3,8 @@ title: "Hello World"
 date: 2019-05-25
 slug: hello-world
 author: "Jochen"
+description: "Why I finally started a blog, and why I chose to host it myself, in my apartment."
+tags: [blog-setup]
 ---
 
 It's been a long time since I wanted to start my own blog and write about the

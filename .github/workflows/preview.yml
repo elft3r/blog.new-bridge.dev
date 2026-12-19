@@ -38,14 +38,6 @@ jobs:
           tar -xzf "${{ runner.temp }}/hugo.tar.gz" -C "${{ runner.temp }}/hugo" hugo
           echo "${{ runner.temp }}/hugo" >> "${GITHUB_PATH}"
 
-      - name: Restore image cache
-        uses: actions/cache/restore@v6
-        with:
-          path: resources/_gen
-          key: hugo-resources-${{ hashFiles('content/**', 'themes/hotnews/layouts/**', 'hugo.toml') }}
-          restore-keys: |
-            hugo-resources-
-
       - name: Build preview
         # Links are root-relative, so the production baseURL works on the preview domain too.
         run: hugo build --gc --minify --buildDrafts --buildFuture --environment preview

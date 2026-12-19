@@ -3,6 +3,8 @@ title: "Blog setup: Domain Name"
 date: 2019-05-31
 slug: blog-setup-domain-name
 author: "Jochen"
+description: "How a browser request finds my home server, and what a domain name does along the way."
+tags: [blog-setup, networking]
 ---
 
 In my [first post](/2019-05-25/hello-world) I wrote, that the first series of

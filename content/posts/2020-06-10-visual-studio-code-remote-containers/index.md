@@ -3,6 +3,8 @@ title: "How to Develop inside a Container using Visual Studio Code Remote Contai
 date: 2020-06-10
 slug: visual-studio-code-remote-containers
 author: "Jochen"
+description: "Develop inside a container with VS Code, so the whole team shares one setup and nobody installs tools by hand."
+tags: [docker, vscode, developer-experience]
 ---
 
 _I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).

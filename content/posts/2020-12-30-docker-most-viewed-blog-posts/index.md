@@ -3,6 +3,8 @@ title: "The Most Viewed Docker Blog Posts of 2020"
 date: 2020-12-30
 slug: docker-most-viewed-blog-posts
 author: "Jochen"
+description: "My Docker guest post was the 5th most viewed article on the Docker blog in 2020."
+tags: [docker, vscode]
 ---
 
 ![Docker Guest Post](most-viewed-docker-blog-posts.png)

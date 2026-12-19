@@ -10,6 +10,7 @@ enableRobotsTXT = true
   tagline = "Bridging platforms, people and AI"
   byline = true   # show "By <author>" under the title
   frontpageCount = 10
+  startYear = 2019
   ogLocale = "en_US"
   [params.author]
     name = "Jochen Zehnder"

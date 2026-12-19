@@ -3,6 +3,8 @@ title: "CDK: Certificate Handling with Custom Resources"
 date: 2022-08-04
 slug: cdk-certificate-handling
 author: "Jochen"
+description: "Validating ACM certificates for customer domains outside Route53, using a CDK custom resource."
+tags: [aws, cdk, iac]
 ---
 
 _I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).

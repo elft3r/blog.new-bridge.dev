@@ -3,6 +3,8 @@ title: "Blog setup: Port Forwarding"
 date: 2019-06-17
 slug: blog-setup-port-forwarding
 author: "Jochen"
+description: "Why the DNS points to my router and how port forwarding gets requests to the right server."
+tags: [blog-setup, networking]
 ---
 
 In my previous post, I explained what I had to do, to make sure that the

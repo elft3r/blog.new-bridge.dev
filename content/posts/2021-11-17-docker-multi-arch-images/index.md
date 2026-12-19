@@ -3,6 +3,8 @@ title: "Building Docker Multi-Arch Images with GitLab CI/CD"
 date: 2021-11-17
 slug: docker-multi-arch-images
 author: "Jochen"
+description: "Build Docker images for x64 and ARM (AWS Graviton2) with docker buildx in a GitLab CI/CD pipeline."
+tags: [docker, gitlab, ci-cd, aws]
 ---
 
 _I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).

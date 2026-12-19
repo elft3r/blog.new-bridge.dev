@@ -1,6 +1,6 @@
 <footer class="site-footer">
   <p>
-    &copy; {{ now.Year }} {{ site.Params.author.name }}
+    &copy; {{ with site.Params.startYear }}{{ . }}&ndash;{{ end }}{{ now.Year }} {{ site.Params.author.name }}
     {{- range site.Params.social }}
     · <a href="{{ .url }}" rel="me">{{ .name }}</a>
     {{- end }}

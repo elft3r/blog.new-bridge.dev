@@ -3,6 +3,8 @@ title: "Docker Blog Guest Post"
 date: 2020-06-16
 slug: docker-guest-post
 author: "Jochen"
+description: "My article on developing inside a container with VS Code was published on the Docker blog."
+tags: [docker, vscode]
 ---
 
 ![Docker Guest Post](docker-guest-post.png)
