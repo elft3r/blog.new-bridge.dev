@@ -1,0 +1,75 @@
+baseURL = "https://blog.new-bridge.dev/"
+locale = "en-US"
+title = "new-bridge devops blog"
+theme = "hotnews"
+enableEmoji = true
+enableRobotsTXT = true
+
+[params]
+  description = "The new-bridge blog about software development, operations, and all things DevOps."
+  tagline = "Notes on cloud, platform engineering and DevOps"
+  frontpageCount = 10
+  ogLocale = "en_US"
+  [params.author]
+    name = "Jochen Zehnder"
+  [params.edition]
+    left = "Zurich, Switzerland"
+    center = "Est. 2019"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/jochen-zehnder-5b750252"
+  [[params.social]]
+    name = "GitHub"
+    url = "https://github.com/elft3r"
+  [[params.social]]
+    name = "YouTube"
+    url = "https://www.youtube.com/JochenZehnder"
+
+# Keep the URL structure of the old Jekyll blog (/:year-:month-:day/:title)
+[permalinks]
+  [permalinks.page]
+    posts = "/:year-:month-:day/:slug/"
+
+[taxonomies]
+  tag = "tags"
+
+[pagination]
+  pagerSize = 10
+
+# Keep the feed at /feed.xml so existing subscribers keep working
+[outputFormats.rss]
+  baseName = "feed"
+
+[services.rss]
+  limit = 20
+
+[markup.highlight]
+  noClasses = false
+
+[imaging]
+  resampleFilter = "lanczos"
+  [imaging.webp]
+    quality = 80
+  [imaging.jpeg]
+    quality = 85
+
+[minify]
+  minifyOutput = true
+
+[menus]
+  [[menus.main]]
+    name = "Front page"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Archive"
+    pageRef = "/posts"
+    weight = 2
+  [[menus.main]]
+    name = "Presentations"
+    pageRef = "/presentations"
+    weight = 3
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 4
