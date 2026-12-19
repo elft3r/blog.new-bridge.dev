@@ -1,21 +1,17 @@
-# theme.toml template for a Hugo theme
-# See https://github.com/gohugoio/hugoThemes#themetoml for an example
-
-name = "Hotnews"
+name = "Hotnews (new-bridge edition)"
 license = "MIT"
-licenselink = "https://github.com/gitrust/hugo-hotnews/blob/master/LICENSE"
-description = "A hugo theme that imitates a simple newspaper layout"
-homepage = "http://example.com/"
-tags = ["newspaper","simple","blackwhite","clean","personal","theme","responsive"]
-features = ["favicon","shortcuts"]
-min_version = "0.128.0"
+licenselink = "https://github.com/gitrust/hugo-hotnews/blob/main/LICENSE"
+description = "A newspaper-style Hugo theme. Based on Hotnews by gitrust, modernised for current Hugo."
+tags = ["newspaper", "blog", "responsive", "dark-mode"]
+features = ["self-hosted fonts", "dark mode", "responsive images", "open graph"]
+min_version = "0.146.0"
 
 [author]
-  name = "gitrust"
-  homepage = "https://github.com/gitrust/hugo-hotnews"
+  name = "Jochen Zehnder"
+  homepage = "https://blog.new-bridge.dev"
 
-# If porting an existing theme
 [original]
-  name = ""
-  homepage = ""
-  repo = ""
+  name = "Hotnews"
+  author = "gitrust"
+  homepage = "https://github.com/gitrust/hugo-hotnews"
+  repo = "https://github.com/gitrust/hugo-hotnews"

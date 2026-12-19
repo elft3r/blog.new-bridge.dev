@@ -1,42 +1,32 @@
-# Description
+# Hotnews (new-bridge edition)
 
-Simple [hugo](https://gohugo.io) [theme](https://themes.gohugo.io) named `Hotnews` which imitates a newspaper layout.
+Newspaper-style Hugo theme used by [blog.new-bridge.dev](https://blog.new-bridge.dev).
 
-# Demo
+Based on [Hotnews](https://github.com/gitrust/hugo-hotnews) by gitrust (MIT, see `LICENSE`).
+Changes compared with the original:
 
-A demo is available on https://hugo-hotnews.netlify.app/
+- Layouts restructured for Hugo ≥ 0.146 (`_partials`, `_shortcodes`, `_markup`).
+- Plain CSS with custom properties instead of Sass, so no Dart Sass is needed. Includes dark mode.
+- Fonts (Playfair Display, Noticia Text) are self-hosted under `static/fonts` (SIL OFL) instead of loaded from Google Fonts.
+- Responsive images: page-bundle images are resized to WebP at build time (render hook, `figure` shortcode).
+- Per-page description, Open Graph and Twitter tags for social previews.
+- Full headlines (no truncation), lead story on the front page, multi-column card layout, archive grouped by year.
 
-# Screenshot
+## Site parameters
 
-![Screenshot](screenshot.jpg)
-
-# Installation
-
-The easiest way to do the installation is using git.
-Simply go to the `themes` folder of your hugo site and clone this repository.
-
+```toml
+[params]
+  description = "Shown on the front page and as fallback description"
+  tagline = "Optional line under the masthead"
+  frontpageCount = 10          # articles on the front page (lead + columns)
+  ogLocale = "en_US"
+  ogImage = "images/og-default.png"   # optional, from assets/
+  [params.author]
+    name = "Your Name"
+  [params.edition]
+    left = "Zurich, Switzerland"
+    center = "Platform engineering, cloud and AI"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/..."
 ```
-cd themes
-git clone https://github.com/gitrust/hugo-hotnews.git
-```
-
-Then head over to your site configuration (`config.toml` or `config.yml`) and specify the new theme.
-
-```
-theme = ["hugo-hotnews"]
-```
-
-Now restart your hugo server.
-
-# References
-
-I used ideas from following sites to build this theme. Images were
-taken from unsplash.com. Using [Krita](https://krita.org) I applied an artistic [filter](https://docs.krita.org/en/reference_manual/filters/artistic.html) named `Halftone` to them.
-
-- https://retrolog.io/blog/creating-a-hugo-theme-from-scratch/
-- https://codepen.io/silkine/pen/jldif
-- https://randomgeekery.org/post/2016/04/yearly-post-archives-in-hugo/
-- https://www.donarmuseum.nl/spelers/ (Year archive listing)
-- https://www.smashingmagazine.com/2019/01/css-multiple-column-layout-multicol/ (multi column configuration)
-- images from https://unsplash.com
-- https://css-irl.info/css-halftone-patterns/

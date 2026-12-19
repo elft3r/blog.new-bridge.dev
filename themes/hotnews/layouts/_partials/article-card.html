@@ -1,0 +1,17 @@
+{{- /* Front-page / list card. Params: page, lead (bool). */ -}}
+{{- $p := .page }}
+{{- $lead := .lead | default false }}
+<article class="card{{ if $lead }} card-lead{{ end }}">
+  <h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+  <p class="card-meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time></p>
+  {{- if $lead }}
+    {{- $img := "" }}
+    {{- with $p.Params.image }}{{ $img = .url }}{{ else }}{{ with $p.Resources.ByType "image" }}{{ $img = (index . 0).Name }}{{ end }}{{ end }}
+    {{- with $img }}
+  <figure class="card-image">{{ partial "img.html" (dict "page" $p "src" . "alt" "" "sizes" "(max-width: 60rem) 100vw, 60rem") }}</figure>
+    {{- end }}
+  {{- end }}
+  {{- $summary := or $p.Description ($p.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) }}
+  <p class="card-summary">{{ $summary | truncate (cond $lead 400 220) }}</p>
+  <p class="card-more"><a href="{{ $p.RelPermalink }}" aria-label="Read {{ $p.Title }}">Read on &rarr;</a></p>
+</article>

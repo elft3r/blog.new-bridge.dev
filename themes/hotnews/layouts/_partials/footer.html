@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <p>
+    &copy; {{ now.Year }} {{ site.Params.author.name }}
+    {{- range site.Params.social }}
+    · <a href="{{ .url }}" rel="me">{{ .name }}</a>
+    {{- end }}
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    · <a href="{{ .RelPermalink }}">RSS</a>
+    {{- end }}
+  </p>
+  <p class="credits">
+    Built with <a href="https://gohugo.io">Hugo</a>.
+    Theme based on <a href="https://github.com/gitrust/hugo-hotnews">Hotnews</a>.
+  </p>
+</footer>

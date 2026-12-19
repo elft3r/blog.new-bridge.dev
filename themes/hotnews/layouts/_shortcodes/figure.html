@@ -1,0 +1,7 @@
+{{- /* Usage: {{< figure src="image.png" alt="Description" caption="Optional caption" >}} */ -}}
+<figure>
+  {{ partial "img.html" (dict "page" .Page "src" (.Get "src") "alt" (.Get "alt")) }}
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

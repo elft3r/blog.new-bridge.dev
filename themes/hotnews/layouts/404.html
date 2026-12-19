@@ -1,1 +1,10 @@
-my 404 site
+{{ define "main" }}
+<article class="story not-found">
+  <header class="story-header">
+    <h1 class="story-title">Stop the presses</h1>
+  </header>
+  <div class="story-body">
+    <p>This page doesn't exist (anymore). Try the <a href="{{ "/" | relURL }}">front page</a> or the <a href="{{ "posts/" | relURL }}">archive</a>.</p>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="archive">
+  <h1 class="section-title">{{ .Title }}</h1>
+  {{- with .Data.Terms.Alphabetical }}
+  <ul class="term-list">
+    {{- range . }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="count">({{ .Count }})</span></li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p>No {{ lower .Title }} yet.</p>
+  {{- end }}
+</div>
+{{ end }}

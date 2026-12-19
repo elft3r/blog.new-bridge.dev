@@ -1,6 +1,9 @@
-+++
-title: "Your title (30-60 characters)"
-description: "News description (max 160 characters)"
-photo: {{ dateFormat "2006-01-02" .Date }}.jpg
+---
+title: "{{ replace .File.ContentBaseName "-" " " | title }}"
+date: {{ .Date }}
 draft: true
-+++
+description: ""   # max ~160 characters, used for search and social previews
+tags: []
+# image:
+#   url: cover.jpg  # file in the same folder as this post
+---

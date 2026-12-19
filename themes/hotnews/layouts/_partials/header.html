@@ -1,0 +1,19 @@
+<header class="masthead">
+  <div class="topline">
+    <span>{{ site.Params.edition.left | default "" }}</span>
+    <span>{{ site.Params.edition.center | default "" }}</span>
+    <span>
+      {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
+    </span>
+  </div>
+  <p class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+  {{- with site.Params.tagline }}
+  <p class="tagline">{{ . }}</p>
+  {{- end }}
+  <nav class="nav" aria-label="Main">
+    {{- $current := . }}
+    {{- range site.Menus.main }}
+    <a class="nav-link" href="{{ .URL | relURL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</header>

@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $count := site.Params.frontpageCount | default 10 }}
+<div class="frontpage">
+  {{- with index $posts 0 }}
+  <section class="lead" aria-label="Latest article">
+    {{ partial "article-card.html" (dict "page" . "lead" true) }}
+  </section>
+  {{- end }}
+  {{- with after 1 (first $count $posts) }}
+  <section class="columns" aria-label="More articles">
+    {{- range . }}
+    {{ partial "article-card.html" (dict "page" .) }}
+    {{- end }}
+  </section>
+  {{- end }}
+  <p class="archive-link"><a href="{{ "posts/" | relURL }}">All articles in the archive &rarr;</a></p>
+</div>
+{{ end }}
