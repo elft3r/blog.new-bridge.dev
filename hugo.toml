@@ -7,7 +7,7 @@ enableRobotsTXT = true
 
 [params]
   description = "Jochen Zehnder on platform engineering, cloud, AI and the teams in between."
-  tagline = "Platform engineering, AI and the teams in between"
+  tagline = "Bridging platforms, people and AI"
   byline = true   # show "By <author>" under the title
   frontpageCount = 10
   ogLocale = "en_US"
