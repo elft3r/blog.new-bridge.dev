@@ -1,13 +1,14 @@
 baseURL = "https://blog.new-bridge.dev/"
 locale = "en-US"
-title = "new-bridge devops blog"
+title = "The New Bridge"
 theme = "hotnews"
 enableEmoji = true
 enableRobotsTXT = true
 
 [params]
-  description = "The new-bridge blog about software development, operations, and all things DevOps."
-  tagline = "Notes on cloud, platform engineering and DevOps"
+  description = "Jochen Zehnder on platform engineering, cloud, AI and the teams in between."
+  tagline = "Platform engineering, AI and the teams in between"
+  byline = true   # show "By <author>" under the title
   frontpageCount = 10
   ogLocale = "en_US"
   [params.author]

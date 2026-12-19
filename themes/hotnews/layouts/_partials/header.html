@@ -8,6 +8,9 @@
     </span>
   </div>
   <p class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+  {{- if and site.Params.byline site.Params.author.name }}
+  <p class="byline">By {{ site.Params.author.name }}</p>
+  {{- end }}
   {{- with site.Params.tagline }}
   <p class="tagline">{{ . }}</p>
   {{- end }}

@@ -18,6 +18,7 @@ Changes compared with the original:
 [params]
   description = "Shown on the front page and as fallback description"
   tagline = "Optional line under the masthead"
+  byline = true                # "By <author.name>" under the title
   frontpageCount = 10          # articles on the front page (lead + columns)
   ogLocale = "en_US"
   ogImage = "images/og-default.png"   # optional, from assets/
