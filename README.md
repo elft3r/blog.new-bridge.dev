@@ -33,7 +33,10 @@ hugo server --buildDrafts
 ## Deployment
 
 Every push to `main` builds the site with GitHub Actions and deploys it to GitHub Pages.
-Pull requests are built (but not deployed) as a check.
+Every pull request gets a preview on Cloudflare Pages (`pr-<number>.blog-new-bridge-dev.pages.dev`,
+drafts and future posts included, marked noindex). The link is posted as a PR comment and
+the preview is deleted when the PR is closed. This needs the repository secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
 - Settings > Pages > Source: **GitHub Actions**
 - Custom domain: `blog.new-bridge.dev` (set in Settings > Pages)

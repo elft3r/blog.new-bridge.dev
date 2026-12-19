@@ -1,13 +1,11 @@
 # Build the site with Hugo and deploy it to GitHub Pages.
 # Repository settings: Settings > Pages > Source = "GitHub Actions",
 # custom domain blog.new-bridge.dev set under Settings > Pages.
+# Pull requests are built and previewed by preview.yml (Cloudflare Pages).
 name: Deploy Hugo site to Pages
 
 on:
   push:
-    branches:
-      - main
-  pull_request:
     branches:
       - main
   workflow_dispatch:
@@ -18,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: false
 
 defaults:
@@ -62,20 +60,17 @@ jobs:
           hugo build --gc --minify
 
       - name: Save image cache
-        if: github.ref == 'refs/heads/main'
         uses: actions/cache/save@v6
         with:
           path: resources/_gen
           key: ${{ steps.cache-restore.outputs.cache-primary-key }}
 
       - name: Upload artifact
-        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
 
   deploy:
-    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

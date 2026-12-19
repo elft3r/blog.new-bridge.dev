@@ -13,6 +13,9 @@
   <meta name="author" content="{{ . }}">
   {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- if ne hugo.Environment "production" }}
+  <meta name="robots" content="noindex, nofollow">
+  {{- end }}
   {{- with site.Home.OutputFormats.Get "rss" }}
   <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{- end }}
