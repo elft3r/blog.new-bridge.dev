@@ -2,8 +2,9 @@
   <div class="topline">
     <span>{{ site.Params.edition.left | default "" }}</span>
     <span>{{ site.Params.edition.center | default "" }}</span>
-    <span>
-      {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end -}}
+    <span class="topline-right">
+      {{- with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+      <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
     </span>
   </div>
   <p class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>

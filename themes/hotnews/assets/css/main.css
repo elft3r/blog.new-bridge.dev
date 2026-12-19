@@ -32,8 +32,20 @@
   color-scheme: light dark;
 }
 
+/* Dark mode: follows the system unless the reader picks a theme (data-theme on <html>). */
+:root[data-theme="dark"] {
+  --paper: #1b1a18;
+  --ink: #ebe7de;
+  --ink-soft: #a9a397;
+  --rule: #ebe7de;
+  --rule-soft: #45423c;
+  --accent: #fb923c;
+  --code-bg: #0d1117;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #1b1a18;
     --ink: #ebe7de;
     --ink-soft: #a9a397;
@@ -87,6 +99,19 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
   border-bottom: 1px solid var(--rule-soft);
 }
 .topline a { text-decoration: none; }
+.topline-right { display: flex; gap: 1rem; align-items: center; }
+.theme-toggle {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--rule-soft);
+  border-radius: 2px;
+  padding: 0.1rem 0.5rem;
+  cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 
 .site-title {
   margin: 1.5rem 0 0.25rem;

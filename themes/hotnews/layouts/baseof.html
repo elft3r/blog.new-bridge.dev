@@ -8,5 +8,8 @@
       {{- block "main" . }}{{- end }}
     </main>
     {{- partial "footer.html" . }}
+    {{- with resources.Get "js/theme-toggle.js" | js.Build (dict "minify" true) | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{- end }}
   </body>
 </html>
