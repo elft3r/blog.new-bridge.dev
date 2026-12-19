@@ -168,11 +168,11 @@ main { max-width: var(--page); margin: 0 auto; padding: 2rem 0 3rem; }
 .card-image img { width: 100%; filter: grayscale(0.35) contrast(1.05); }
 
 .columns {
-  columns: 17rem;
-  column-gap: 2.5rem;
-  column-rule: 1px solid var(--rule-soft);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0 2.5rem;
 }
-.columns .card { break-inside: avoid; padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule-soft); }
+.columns .card { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--rule-soft); }
 
 .archive-link { margin: 1rem 0 0; text-align: center; font-style: italic; }
 
