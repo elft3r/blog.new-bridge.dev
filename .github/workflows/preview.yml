@@ -20,7 +20,12 @@ env:
 
 jobs:
   deploy-preview:
-    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
+    # Not for forks (no secrets) or Dependabot (its runs only get Dependabot secrets, and action
+    # updates don't change the site).
+    if: >-
+      github.event.action != 'closed'
+      && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
+      && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
