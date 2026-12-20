@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- if not .Description }}{{ errorf "Post %q has no description. Add a description (max ~160 characters) to the front matter." .File.Path }}{{ end }}
 <article class="story">
   <header class="story-header">
     <h1 class="story-title">{{ .Title }}</h1>
@@ -11,6 +12,9 @@
     <p class="story-tags">
       {{- range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
     </p>
+    {{- end }}
+    {{- with .Params.originalSource }}
+    <p class="story-origin">Originally published on the <a href="{{ .url }}">{{ .name }}</a></p>
     {{- end }}
   </header>
 

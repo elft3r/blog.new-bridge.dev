@@ -20,6 +20,7 @@ ends up at the server, that is hosting the blog. I simplified especially the
 part at your end and the involved components within the internet, as this
 would add additional complexity, which is out of the scope for this post.
 Nevertheless, it should give you a basic understanding of what is going on.
+
 ![Blog setup](blog-setup.png "High-level overview of how to access my blog")
 
 # Domain Name

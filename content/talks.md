@@ -1,6 +1,8 @@
 ---
-title: "Presentations"
-url: /presentations/
+title: "Talks"
+url: /talks/
+aliases:
+  - /presentations/
 ---
 
 

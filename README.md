@@ -12,12 +12,16 @@ hugo new content posts/2027-01-15-my-new-post/index.md
 Each post is a folder (page bundle): put images next to `index.md` and reference them
 relatively, e.g. `![Alt text](diagram.png "Optional caption")`. Hugo resizes them to WebP at build time.
 
+Write the post's sections as `# Heading` (one `#`): the page title is the only `<h1>`, and headings inside posts are shifted down one level automatically (`#` becomes `<h2>`, `##` becomes `<h3>`).
+
+Tags get their display name from `content/tags/<tag>/_index.md` (for example `aws` is shown as "AWS"). Add a file there for each new tag; without it Hugo capitalises the tag name automatically.
+
 Front matter:
 
 ```yaml
 title: "My new post"
 date: 2027-01-15
-description: "Short summary for search and social previews (max ~160 characters)"
+description: "Short summary (required, max ~160 characters): shown on cards, search, social previews and the feed"
 tags: [platform-engineering, ai]
 draft: true
 ```

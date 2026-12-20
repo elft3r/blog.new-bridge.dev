@@ -1,0 +1,10 @@
+{{- /*
+  Posts are written with "#" for their sections (the page title is the only h1),
+  so headings inside posts are shifted down one level: # -> h2, ## -> h3, ...
+  Other pages (About, Talks) already start at "##" and are left alone.
+*/ -}}
+{{- $level := .Level }}
+{{- if eq .Page.Section "posts" }}{{ $level = math.Min 6 (add .Level 1) }}{{ end -}}
+<h{{ $level }} id="{{ .Anchor }}"
+  {{- range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end -}}
+>{{ .Text }}</h{{ $level }}>
