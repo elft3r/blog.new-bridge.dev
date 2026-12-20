@@ -53,3 +53,4 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
 - **Finding 6 (mobile nav):** fit all links on one line with a smaller gap/font on small screens; fall back to a 2x2 grid
   below ~22rem. Rename the menu label "Presentations" to "Talks" (keep "Front page"). Only the label changes: URL
   `/presentations/` stays; decide separately whether the page title should become "Talks" too.
+- **Finding 7 (lead summary on mobile):** leave as is (centred, 400-character cap). The short descriptions made the problem go away.
