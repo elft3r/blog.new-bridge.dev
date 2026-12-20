@@ -28,7 +28,7 @@ draft: true
 
 ## Preview locally
 
-Requires Hugo **extended** (version pinned in `.github/workflows/hugo.yaml`).
+Requires Hugo **extended** (version pinned in `.github/actions/setup-hugo/action.yml`, used by every workflow).
 
 ```sh
 hugo server --buildDrafts
@@ -46,3 +46,19 @@ the preview is deleted when the PR is closed. This needs the repository secrets
 - Custom domain: `blog.new-bridge.dev` (set in Settings > Pages)
 
 Old Jekyll URLs (`/YYYY-MM-DD/slug`) and the feed (`/feed.xml`) are kept.
+
+## Making changes
+
+`main` is protected: every change goes through a pull request.
+
+1. Create a branch, commit, push, and open a pull request.
+2. The **build** check must pass (it fails on template errors, e.g. a post without a `description`),
+   and every review conversation must be resolved. Check the preview link the bot comments.
+3. Merge with **Squash and merge**. The branch is deleted automatically and the site deploys from `main`.
+
+The GitHub settings behind this (ruleset, merge options, enabled features (issues on; wiki, projects, discussions off), secret scanning, private vulnerability
+reporting, read-only Actions token, code scanning) are applied by `scripts/configure-repo.sh`.
+Run it once as a repository admin with the GitHub CLI; the ruleset itself is in `.github/rulesets/main.json`.
+
+Dependabot opens a weekly pull request for GitHub Actions updates. Hugo is bumped by hand
+in `.github/actions/setup-hugo/action.yml`.

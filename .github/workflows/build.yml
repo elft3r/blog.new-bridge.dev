@@ -1,0 +1,35 @@
+# Build the site on every pull request. This is the check to require before merging.
+# It needs no secrets, so it also works for pull requests from forks.
+name: Build
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUGO_ENVIRONMENT: production
+      TZ: Europe/Zurich
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Hugo
+        uses: ./.github/actions/setup-hugo
+
+      - name: Build
+        # Fails on template errors, for example a published post without a description.
+        run: hugo build --gc --minify
