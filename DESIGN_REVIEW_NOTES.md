@@ -46,3 +46,7 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   Fail the build when a published post has no `description` (`errorf` in the single-post template; drafts are exempt).
 - **"I wrote this post originally for…" note (5 posts):** move to front matter (`originalSource: {name, url}`) and render it
   from the template. Keep our own URL as canonical (no canonical link to the original).
+- **Finding 4 (drop cap):** keep it. Revisit after the "originally published" note is moved to front matter
+  (check all ten posts, including posts that start with an image).
+- **Finding 5 (h1):** render the site title as `<h1>` on the home page only; keep `<p>` elsewhere (pages have their own `<h1>`).
+  Same look, only the tag changes.
