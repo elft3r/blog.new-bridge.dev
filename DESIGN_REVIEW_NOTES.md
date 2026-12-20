@@ -58,3 +58,5 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   (`@media (pointer: coarse)`) for both the theme toggle and the top-line RSS link. Measured at 390px: RSS 22x20px,
   toggle 31x26px, 16px gap between them, so widen the gap on touchscreens (about 1.25rem) to keep the two enlarged areas
   from overlapping.
+- **Finding 9 (images on the front page):** no image for now. A default image will be generated in a separate session;
+  tracked in a GitHub issue.
