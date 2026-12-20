@@ -29,6 +29,10 @@
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  {{- /* Browser toolbar colour on phones: the paper colour of each theme
+       (--paper in main.css). theme-toggle.js follows a manual theme choice. */}}
+  <meta name="theme-color" content="#f9f7f1" media="(prefers-color-scheme: light)" data-light="#f9f7f1" data-dark="#1b1a18">
+  <meta name="theme-color" content="#1b1a18" media="(prefers-color-scheme: dark)" data-light="#f9f7f1" data-dark="#1b1a18">
 
   <!-- Styles: fonts are self-hosted, no third-party requests -->
   <link rel="preload" href="{{ "fonts/playfair-display-latin-900-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
