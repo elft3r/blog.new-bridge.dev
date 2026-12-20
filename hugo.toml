@@ -12,8 +12,8 @@ enableRobotsTXT = true
   frontpageCount = 10
   startYear = 2019
   ogLocale = "en_US"
-  # Fallback image (under assets/) for link previews and the front-page lead
-  # when a post has no image of its own. Source: tools/default-image/.
+  # Link-preview image (under assets/) for pages that are not posts, such as
+  # the home page and About. Posts use their own image. Source: tools/default-image/.
   ogImage = "images/default.png"
   # Logo above the site title (under assets/), with an optional dark-mode
   # version. The dark one is made from the light one: tools/logo/make-dark.py.

@@ -53,7 +53,10 @@
   {{- $og := "" }}
   {{- with .Params.image }}{{ with $.Resources.Get .url }}{{ $og = . }}{{ end }}{{ end }}
   {{- if not $og }}{{ with .Resources.ByType "image" }}{{ $og = index . 0 }}{{ end }}{{ end }}
-  {{- if not $og }}{{ with site.Params.ogImage }}{{ with resources.Get . }}{{ $og = . }}{{ end }}{{ end }}{{ end }}
+  {{- /* Posts must bring their own image; the site image is only for other pages. */}}
+  {{- if and $isArticle (not $og) }}
+    {{- warnf "Post %q has no image: add one to its page bundle (it is used for the front page and link previews)." .File.Path }}
+  {{- else if not $og }}{{ with site.Params.ogImage }}{{ with resources.Get . }}{{ $og = . }}{{ end }}{{ end }}{{ end }}
   {{- with $og }}
     {{- $img := . }}
     {{- if gt .Width 1200 }}{{ $img = .Resize "1200x jpg q85" }}{{ else }}{{ $img = .Process "jpg q85" }}{{ end }}
