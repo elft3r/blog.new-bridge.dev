@@ -7,7 +7,7 @@
   {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
   {{- $desc := site.Params.description }}
   {{- if not .IsHome }}
-    {{- $desc = or .Description (.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160) site.Params.description }}
+    {{- $desc = or .Description (.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 "…") site.Params.description }}
   {{- end }}
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $desc }}">

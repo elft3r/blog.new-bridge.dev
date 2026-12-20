@@ -5,11 +5,10 @@ slug: security-is-complicated
 author: "Jochen"
 description: "How we automated CIS-compliant AWS infrastructure with Gruntwork, Infrastructure as Code and GitHub Actions."
 tags: [aws, security, iac, ci-cd]
+originalSource:
+  name: "56K.Cloud Blog"
+  url: "https://blog.56k.cloud/security-is-complicated-or-is-it-actually/"
 ---
-
-_I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).
-You can find the original blog
-[here](https://blog.56k.cloud/security-is-complicated-or-is-it-actually/)._
 
 Yeah, that’s a catchy title, I know. For sure, security is important and
 complicated. But there are ways to make it easier to apply with less pain. In

@@ -5,11 +5,10 @@ slug: get-started-with-iis-on-docker
 author: "Jochen"
 description: "Run a website on IIS in a Windows container with a two-line Dockerfile."
 tags: [docker, windows]
+originalSource:
+  name: "56K.Cloud Blog"
+  url: "https://blog.56k.cloud/how-to-get-started-with-iis-on-docker/"
 ---
-
-_I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).
-You can find the original blog
-[here](https://blog.56k.cloud/how-to-get-started-with-iis-on-docker/)._
 
 In one of our customer projects, we have a mixed Swarm Cluster with Linux and
 Windows nodes. On the Windows nodes, we run a bunch of IIS containers that run

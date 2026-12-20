@@ -12,6 +12,6 @@
     {{- end }}
   {{- end }}
   {{- $summary := or $p.Description ($p.Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace) }}
-  <p class="card-summary">{{ $summary | truncate (cond $lead 400 220) }}</p>
+  <p class="card-summary">{{ $summary | truncate (cond $lead 400 220) "…" }}</p>
   <p class="card-more"><a href="{{ $p.RelPermalink }}" aria-label="Read {{ $p.Title }}">Read on &rarr;</a></p>
 </article>

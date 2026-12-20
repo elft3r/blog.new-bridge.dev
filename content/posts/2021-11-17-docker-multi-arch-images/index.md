@@ -5,11 +5,10 @@ slug: docker-multi-arch-images
 author: "Jochen"
 description: "Build Docker images for x64 and ARM (AWS Graviton2) with docker buildx in a GitLab CI/CD pipeline."
 tags: [docker, gitlab, ci-cd, aws]
+originalSource:
+  name: "56K.Cloud Blog"
+  url: "https://blog.56k.cloud/building-docker-multi-arch-images-with-gitlab-cicd/"
 ---
-
-_I wrote this post originally for the [56K.Cloud Blog](https://blog.56k.cloud).
-You can find the original blog
-[here](https://blog.56k.cloud/building-docker-multi-arch-images-with-gitlab-cicd/)._
 
 In one project I was working on, we migrated a Ruby on Rails application to the
 AWS Elastic Container Service. In this project, we used _AWS Graviton2_. AWS's own

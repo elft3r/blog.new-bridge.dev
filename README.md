@@ -17,7 +17,7 @@ Front matter:
 ```yaml
 title: "My new post"
 date: 2027-01-15
-description: "Short summary for search and social previews (max ~160 characters)"
+description: "Short summary (required, max ~160 characters): shown on cards, search, social previews and the feed"
 tags: [platform-engineering, ai]
 draft: true
 ```

@@ -10,7 +10,11 @@
       </button>
     </span>
   </div>
+  {{- if .IsHome }}
+  <h1 class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></h1>
+  {{- else }}
   <p class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+  {{- end }}
   {{- if and site.Params.byline site.Params.author.name }}
   <p class="byline">By {{ site.Params.author.name }}</p>
   {{- end }}
