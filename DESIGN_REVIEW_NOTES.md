@@ -54,3 +54,7 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   below ~22rem. Rename the menu label "Presentations" to "Talks" (keep "Front page"). Only the label changes: URL
   `/presentations/` stays; decide separately whether the page title should become "Talks" too.
 - **Finding 7 (lead summary on mobile):** leave as is (centred, 400-character cap). The short descriptions made the problem go away.
+- **Finding 8 (touch targets):** keep the current look, enlarge the tappable area to ~44px on touch screens only
+  (`@media (pointer: coarse)`) for both the theme toggle and the top-line RSS link. Measured at 390px: RSS 22x20px,
+  toggle 31x26px, 16px gap between them, so widen the gap on touch screens (about 1.25rem) to keep the two enlarged areas
+  from overlapping.
