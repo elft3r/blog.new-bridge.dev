@@ -10,14 +10,15 @@
       </button>
     </span>
   </div>
+  {{- /* Logo above the title. An SVG is inlined so it takes the theme's colours
+       (currentColor and CSS), in light and dark mode; other images are used as is. */}}
   {{- with site.Params.logo }}{{ with resources.Get . }}
-  {{- $light := .Resize "680x webp q85" }}
-  {{- $dark := $light }}
-  {{- with site.Params.logoDark }}{{ with resources.Get . }}{{ $dark = .Resize "680x webp q85" }}{{ end }}{{ end }}
   <a class="site-logo" href="{{ "/" | relURL }}" tabindex="-1" aria-hidden="true">
-    <img class="logo-light" src="{{ $light.RelPermalink }}" width="{{ div $light.Width 2 }}" height="{{ div $light.Height 2 }}" alt="">
-    {{- if ne $dark.RelPermalink $light.RelPermalink }}
-    <img class="logo-dark" src="{{ $dark.RelPermalink }}" width="{{ div $dark.Width 2 }}" height="{{ div $dark.Height 2 }}" alt="">
+    {{- if eq .MediaType.SubType "svg" }}
+    {{ .Content | replaceRE `<title>.*?</title>` "" | safeHTML }}
+    {{- else }}
+    {{- $img := .Resize "680x webp q85" }}
+    <img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="">
     {{- end }}
   </a>
   {{- end }}{{ end }}

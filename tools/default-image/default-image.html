@@ -1,70 +1,21 @@
 <!DOCTYPE html>
-<!-- Source of assets/images/default.png (1200x630): the Neue Brücke in Lauterbach (Schwarzwald).
-     Render with: node tools/default-image/render.js -->
+<!-- Source of assets/images/default.png (1200x630), the link-preview image for
+     pages that are not posts. render.js puts assets/images/logo.svg in place of
+     the LOGO marker below. Render with: node tools/default-image/render.js -->
 <html><head><meta charset="utf-8"><style>
-@font-face{font-family:PD;font-weight:900;src:url("../../themes/hotnews/static/fonts/playfair-display-latin-900-normal.woff2")}
-@font-face{font-family:NT;font-weight:400;font-style:italic;src:url("../../themes/hotnews/static/fonts/noticia-text-latin-400-italic.woff2")}
-html,body{margin:0}
-.c{width:1200px;height:630px;position:relative;overflow:hidden;--paper:#f9f7f1;--ink:#2f2f2f;--soft:#5f5c57;--rule:#cfcac0;--accent:#c2410c;background:var(--paper);color:var(--ink)}
-.title{position:absolute;left:0;right:0;text-align:center;font:900 104px/1 PD}
-.tag{position:absolute;left:0;right:0;text-align:center;font:italic 400 32px NT;color:var(--soft)}
-svg{position:absolute;left:80px;width:1040px}
+@font-face { font-family: PD; font-weight: 900; src: url("../../themes/hotnews/static/fonts/playfair-display-latin-900-normal.woff2"); }
+@font-face { font-family: NT; font-style: italic; src: url("../../themes/hotnews/static/fonts/noticia-text-latin-400-italic.woff2"); }
+html, body { margin: 0; }
+#image { width: 1200px; height: 630px; box-sizing: border-box; padding-top: 56px;
+  background: #f9f7f1; color: #2f2f2f; text-align: center; }
+#image svg { display: block; width: 1040px; height: auto; margin: 0 auto; }
+#image .logo-accent { fill: #c2410c; }
+.title { margin: 28px 0 0; font: 900 96px/1 PD; }
+.tag { margin: 18px 0 0; font: italic 400 32px NT; color: #5f5c57; }
 </style></head><body>
-<div class="c" id="image"><svg class="bridge" style="top:40px" height="340" viewBox="110 95 820 268" fill="none" stroke-linecap="round" stroke-linejoin="round"></svg>
-  <div class="title" style="top:395px">The New Bridge</div>
-  <div class="tag" style="top:520px">Bridging platforms, people and AI</div></div>
-<script>
-const P=(d,s,w,extra='')=>`<path d="${d}" stroke="${s}" stroke-width="${w}" ${extra}/>`;
-// geometry
-const cx=520, cy=318, r=122, R=146;          // arch circle (segmental)
-const spring=Math.acos((cx-412-0)/r);        // not used
-const yAt=(x,rr)=>cy-Math.sqrt(rr*rr-(x-cx)**2);
-const xL=cx-Math.sqrt(r*r-(cy-252)**2), xR=2*cx-xL;      // springing at y=252
-const XL=cx-Math.sqrt(R*R-(cy-252)**2), XR=2*cx-XL;
-// parapet: gentle hump
-const q=(t,a,b,c)=>(1-t)**2*a+2*(1-t)*t*b+t*t*c;
-const parTop=t=>[q(t,290,520,750),q(t,150,108,150)];
-let s='';
-// background hills + firs (Black Forest hint)
-s+=P('M0 196 Q120 150 230 178 T470 160','var(--rule)',2);
-s+=P('M600 170 Q760 132 880 166 T1040 158','var(--rule)',2);
-const fir=(x,y,h)=>P(`M${x} ${y}L${x-h*.32} ${y+h}H${x+h*.32}Z M${x} ${y+h}v6`,'var(--rule)',2);
-[[150,150,40],[190,140,48],[235,152,38],[770,126,46],[815,134,40],[860,128,44],[900,140,36]].forEach(a=>s+=fir(...a));
-// ground: road approaches rising to the bridge, grass banks down to the stream
-const roadL='M0 222 Q200 218 292 176', roadR='M748 176 Q840 218 1040 222';
-s+=P(roadL,'var(--ink)',3)+P(roadR,'var(--ink)',3);
-// bridge face (spandrel walls + abutments) as one shape with the arch cut out
-const pb=t=>{const [x,y]=parTop(t);return [x,y+26]};
-let face=`M${pb(0)}`;for(let i=1;i<=20;i++)face+=` L${pb(i/20)}`;
-face+=` L758 292 L${xR} 292 L${xR} 252 A${r} ${r} 0 0 0 ${xL} 252 L${xL} 292 L282 292 Z`;
-s+=`<defs><clipPath id="fc"><path d="${face}"/></clipPath></defs>`;
-// masonry courses inside the face
-let m='';for(let y=160,row=0;y<300;y+=17,row++){m+=`M270 ${y}H770 `;for(let x=270+(row%2)*22;x<770;x+=44)m+=`M${x} ${y}v17 `;}
-s+=`<path d="${face}" fill="var(--paper)"/>`;s+=`<g clip-path="url(#fc)">${P(m,'var(--rule)',1.4)}</g>`;s+=P(face,'var(--ink)',3);
-// voussoirs: arch ring between r and R
-const a0=Math.atan2(252-cy,xL-cx), a1=Math.atan2(252-cy,xR-cx);
-let v='';const n=17;for(let i=0;i<=n;i++){const a=a0+(a1-a0+2*Math.PI)%(2*Math.PI)*i/n;v+=`M${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}L${cx+R*Math.cos(a)} ${cy+R*Math.sin(a)}`;}
-s+=`<path d="M${XL} 252 A${R} ${R} 0 0 1 ${XR} 252" fill="var(--paper)" stroke="none"/>`;
-s+=P(v,'var(--ink)',2)+P(`M${XL} 252 A${R} ${R} 0 0 1 ${XR} 252`,'var(--ink)',2.5);
-s+=P(`M${xL} 252 A${r} ${r} 0 0 1 ${xR} 252`,'var(--accent)',4);
-// parapet with capping blocks
-const N=24, tp=[...Array(N+1)].map((_,i)=>parTop(i/N)), bot=[...Array(N+1)].map((_,i)=>pb(i/N));
-const line=pts=>pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ');
-s+=`<path d="${line(tp)} ${line(bot.slice().reverse()).replace('M','L')} Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/>`;
-let joints='';for(let i=1;i<14;i++){const [x,y]=parTop(i/14);joints+=`M${x} ${y}v26`;}
-s+=P(joints,'var(--ink)',1.5);
-s+=P(line(bot.map(([x,y])=>[x,y+6])),'var(--ink)',1.5);
-// ground in front hides the foot of the walls
-s+=`<path d="M0 238 Q300 236 400 292 L400 340 L0 340Z M1040 238 Q740 236 640 292 L640 340 L1040 340Z" fill="var(--paper)"/>`;
-// banks in front, sloping down to the water (stream access)
-s+=P('M0 238 Q300 236 400 292','var(--ink)',2.5);
-s+=P('M640 292 Q740 236 1040 238','var(--ink)',2.5);
-// path down to the water on the left bank
-s+=P('M150 236 Q260 250 330 286','var(--soft)',1.5,'stroke-dasharray="6 7"');
-// grass tufts
-const tuft=(x,y)=>P(`M${x-5} ${y}l2 -9M${x} ${y}v-12M${x+5} ${y}l-2 -9`,'var(--soft)',1.5);
-[[40,232],[110,234],[210,240],[300,256],[360,274],[690,262],[760,244],[860,238],[950,236],[1010,232],[240,226],[880,226]].forEach(a=>s+=tuft(...a));
-// water
-s+=P('M380 292H660 M410 304H620 M440 316H600 M330 292H360 M680 292H710','var(--accent)',2.5,'opacity=".9"');
-document.querySelectorAll('svg.bridge').forEach(e=>e.innerHTML=s);
-</script></body></html>
+<div id="image">
+  <!-- LOGO -->
+  <p class="title">The New Bridge</p>
+  <p class="tag">Bridging platforms, people and AI</p>
+</div>
+</body></html>
