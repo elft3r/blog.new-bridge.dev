@@ -75,6 +75,21 @@ a { color: inherit; text-decoration: underline; text-decoration-style: dotted; t
 a:hover, a:focus-visible { color: var(--paper); background: var(--ink); text-decoration: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* Links in article text: soft solid underline, accent colour on hover */
+.story-body a, .story-origin a {
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink-soft);
+  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.story-body a:hover, .story-body a:focus-visible, .story-origin a:hover, .story-origin a:focus-visible {
+  color: var(--accent);
+  background: none;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent);
+}
+
 ::selection { color: #fff; background: var(--accent); }
 
 img { max-width: 100%; height: auto; }
