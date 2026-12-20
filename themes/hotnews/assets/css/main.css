@@ -113,7 +113,6 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
   color: var(--ink-soft);
   border-bottom: 1px solid var(--rule-soft);
 }
-.topline a { text-decoration: none; }
 .topline-right { display: flex; gap: 1rem; align-items: center; }
 .theme-toggle {
   font: inherit;
@@ -274,11 +273,9 @@ pre code { background: none; padding: 0; font-size: inherit; }
 .site-footer { max-width: var(--page); margin: 0 auto; padding: 1.5rem 0 2rem; border-top: 3px double var(--rule); text-align: center; font-size: 0.85rem; color: var(--ink-soft); }
 .site-footer p { margin: 0.25rem 0; }
 
-/* ---------- Touch screens: larger tap areas, look unchanged ---------- */
+/* ---------- Touch screens: larger tap area for the theme toggle, look unchanged ---------- */
 @media (pointer: coarse) {
-  .topline-right { gap: 1.25rem; }
-  .topline-right a, .theme-toggle { position: relative; }
-  .topline-right a::after { content: ""; position: absolute; inset: -12px -11px; }
+  .theme-toggle { position: relative; }
   .theme-toggle::after { content: ""; position: absolute; inset: -9px -7px; }
 }
 
