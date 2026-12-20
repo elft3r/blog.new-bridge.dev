@@ -12,6 +12,9 @@ enableRobotsTXT = true
   frontpageCount = 10
   startYear = 2019
   ogLocale = "en_US"
+  # Fallback image (under assets/) for link previews and the front-page lead
+  # when a post has no image of its own. Source: tools/default-image/.
+  ogImage = "images/default.png"
   [params.author]
     name = "Jochen Zehnder"
   [params.edition]

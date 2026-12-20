@@ -7,6 +7,7 @@
   {{- if $lead }}
     {{- $img := "" }}
     {{- with $p.Params.image }}{{ $img = .url }}{{ else }}{{ with $p.Resources.ByType "image" }}{{ $img = (index . 0).Name }}{{ end }}{{ end }}
+    {{- if not $img }}{{ with site.Params.ogImage }}{{ $img = . }}{{ end }}{{ end }}
     {{- with $img }}
   <figure class="card-image">{{ partial "img.html" (dict "page" $p "src" . "alt" "" "sizes" "(max-width: 60rem) 100vw, 60rem") }}</figure>
     {{- end }}

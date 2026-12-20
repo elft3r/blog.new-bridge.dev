@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- Source of assets/images/default.png (1200x630). Render with: node tools/default-image/render.js -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:PD;font-weight:900;src:url("../../themes/hotnews/static/fonts/playfair-display-latin-900-normal.woff2")}
+@font-face{font-family:PD;font-weight:400;font-style:italic;src:url("../../themes/hotnews/static/fonts/playfair-display-latin-400-italic.woff2")}
+@font-face{font-family:NT;font-weight:400;src:url("../../themes/hotnews/static/fonts/noticia-text-latin-400-normal.woff2")}
+@font-face{font-family:NT;font-weight:400;font-style:italic;src:url("../../themes/hotnews/static/fonts/noticia-text-latin-400-italic.woff2")}
+html,body{margin:0}
+.c{width:1200px;height:630px;box-sizing:border-box;position:relative;overflow:hidden;
+  --paper:#f9f7f1;--ink:#2f2f2f;--soft:#5f5c57;--accent:#c2410c;background:var(--paper);color:var(--ink)}
+.c.dark{--paper:#1b1a18;--ink:#ebe7de;--soft:#a9a397;--accent:#fb923c}
+.top{position:absolute;left:80px;right:80px;top:70px;display:flex;justify-content:space-between;
+  font:400 22px NT;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);
+  border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:12px 0}
+.title{position:absolute;left:0;right:0;text-align:center;font:900 132px/1 PD;letter-spacing:-.01em}
+.tag{position:absolute;left:0;right:0;text-align:center;font:italic 400 38px NT;color:var(--soft)}
+.bottom{position:absolute;left:80px;right:80px;bottom:70px;border-top:1px solid var(--ink);
+  box-shadow:0 -5px 0 -3px var(--ink);padding-top:14px;display:flex;justify-content:space-between;
+  font:400 22px NT;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.accent{color:var(--accent)}
+svg.bridge{position:absolute;left:80px;right:80px;width:1040px}
+</style></head><body>
+
+<div class="c" id="image">
+  <svg class="bridge" style="top:60px" height="300" viewBox="0 0 1040 300" fill="none" stroke-linecap="round">
+    <!-- towers -->
+    <g stroke="var(--ink)" stroke-width="6"><path d="M300 40V260M340 40V260M700 40V260M740 40V260"/>
+      <path d="M300 70H340M300 120H340M700 70H740M700 120H740" stroke-width="4"/></g>
+    <!-- main cables -->
+    <g stroke="var(--accent)" stroke-width="4">
+      <path d="M0 200 Q160 190 320 45"/><path d="M320 45 Q520 300 720 45"/><path d="M720 45 Q880 190 1040 200"/></g>
+    <!-- hangers -->
+    <g stroke="var(--soft)" stroke-width="1.5" id="h"></g>
+    <!-- deck -->
+    <path d="M0 230H1040" stroke="var(--ink)" stroke-width="8"/>
+    <path d="M0 244H1040" stroke="var(--ink)" stroke-width="2"/>
+    <!-- water -->
+    <g stroke="var(--soft)" stroke-width="2" opacity=".6"><path d="M120 285H260M380 285H660M780 285H940M200 298H340M560 298H820"/></g>
+  </svg>
+  <div class="title" style="top:395px;font-size:104px">The New Bridge</div>
+  <div class="tag" style="top:520px;font-size:32px">Bridging platforms, people and AI</div>
+</div>
+<script>
+// hangers for B: points along the middle cable Q curve
+function hangers(g){const ns='http://www.w3.org/2000/svg';
+  const q=(p0,p1,p2,t)=>[(1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
+  const segs=[[[0,200],[160,190],[320,45]],[[320,45],[520,300],[720,45]],[[720,45],[880,190],[1040,200]]];
+  for(const s of segs)for(let i=1;i<14;i++){const [x,y]=q(...s,i/14);if(y>=226)continue;
+    const l=document.createElementNS(ns,'path');l.setAttribute('d',`M${x} ${y}V230`);g.appendChild(l);}}
+hangers(document.getElementById('h'));
+</script>
+</body></html>
