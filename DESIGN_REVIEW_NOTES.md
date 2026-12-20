@@ -60,3 +60,5 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   from overlapping.
 - **Finding 9 (images on the front page):** no image for now. A default image will be generated in a separate session;
   tracked in a GitHub issue.
+- **Finding 10 (link style):** only the colour of the dotted underline changed to the accent colour (applied on
+  `hugo-migration`). Thickness, solid vs dotted and the inverted-block hover are open, to revisit later.
