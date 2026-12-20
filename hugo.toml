@@ -15,8 +15,8 @@ enableRobotsTXT = true
   # Link-preview image (under assets/) for pages that are not posts, such as
   # the home page and About. Posts use their own image. Source: tools/default-image/.
   ogImage = "images/default.png"
-  # Logo above the site title (under assets/). An SVG is inlined and drawn in
-  # the theme's colours, so it works in light and dark mode.
+  # Logo above the site title (under assets/). An SVG is drawn in the theme's
+  # ink colour, so it works in light and dark mode.
   logo = "images/logo.svg"
   # Posts dated on or after this day must have an image of their own, or the
   # build fails. Older posts without an image are left as they are.
