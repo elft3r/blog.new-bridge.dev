@@ -71,7 +71,9 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
 ## Status
 
 All decisions above are applied on `hugo-migration` (commit "Apply design review decisions"), except:
-- Open for later: link thickness / solid underline / hover effect (finding 10); pagination (finding 12, deferred).
+- Finding 10 settled: article links (`.story-body`, and the "Originally published" link) use a soft solid underline
+  (45% ink) with orange text and underline on hover. Navigation, titles, cards and footer keep the old style.
+- Deferred: pagination (finding 12).
 - To revisit: the drop cap, now that the "Originally published" note is gone from the post text.
 - Applied: posts use `# Heading` for sections, so a render hook shifts post headings down one level (every page now has
   exactly one `<h1>`). Tags also got proper display names (`content/tags/<tag>/_index.md`).
