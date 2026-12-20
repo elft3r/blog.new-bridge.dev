@@ -50,3 +50,6 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   (check all ten posts, including posts that start with an image).
 - **Finding 5 (h1):** render the site title as `<h1>` on the home page only; keep `<p>` elsewhere (pages have their own `<h1>`).
   Same look, only the tag changes.
+- **Finding 6 (mobile nav):** fit all links on one line with a smaller gap/font on small screens; fall back to a 2x2 grid
+  below ~22rem. Rename the menu label "Presentations" to "Talks" (keep "Front page"). Only the label changes: URL
+  `/presentations/` stays; decide separately whether the page title should become "Talks" too.
