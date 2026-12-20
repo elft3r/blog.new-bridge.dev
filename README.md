@@ -56,7 +56,7 @@ Old Jekyll URLs (`/YYYY-MM-DD/slug`) and the feed (`/feed.xml`) are kept.
    and every review conversation must be resolved. Check the preview link the bot comments.
 3. Merge with **Squash and merge**. The branch is deleted automatically and the site deploys from `main`.
 
-The GitHub settings behind this (ruleset, merge options, secret scanning, private vulnerability
+The GitHub settings behind this (ruleset, merge options, enabled features (issues on; wiki, projects, discussions off), secret scanning, private vulnerability
 reporting, read-only Actions token, code scanning) are applied by `scripts/configure-repo.sh`.
 Run it once as a repository admin with the GitHub CLI; the ruleset itself is in `.github/rulesets/main.json`.
 

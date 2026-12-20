@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Apply the repository's GitHub settings: pull-request-only changes to main, squash merges,
+# Apply the repository's GitHub settings: features in use, pull-request-only changes to main, squash merges,
 # head branches deleted after merge, and the security features GitHub offers for free.
 #
 # Run it yourself with the GitHub CLI, logged in as a repository admin:
@@ -26,6 +26,13 @@ gh api -X PATCH "repos/${REPO}" --silent \
   -F delete_branch_on_merge=true \
   -F allow_auto_merge=true \
   -F allow_update_branch=true
+
+step "Repository features: issues on; wiki, projects and discussions off"
+gh api -X PATCH "repos/${REPO}" --silent \
+  -F has_issues=true \
+  -F has_wiki=false \
+  -F has_projects=false \
+  -F has_discussions=false
 
 step "Secret scanning and push protection"
 gh api -X PATCH "repos/${REPO}" --silent --input - <<'JSON'
