@@ -122,6 +122,18 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
 }
 .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 
+/* Optional logo above the site title (params.logo, params.logoDark). */
+.site-logo { display: block; width: fit-content; margin: 1.25rem auto -0.5rem; line-height: 0; }
+.site-logo:hover, .site-logo:focus-visible { background: none; }
+.site-logo img { width: min(340px, 75vw); height: auto; }
+.site-logo .logo-dark { display: none; }
+:root[data-theme="dark"] .site-logo .logo-dark { display: block; }
+:root[data-theme="dark"] .site-logo .logo-light:has(~ .logo-dark) { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .site-logo .logo-dark { display: block; }
+  :root:not([data-theme="light"]) .site-logo .logo-light:has(~ .logo-dark) { display: none; }
+}
+
 .site-title {
   margin: 1.5rem 0 0.25rem;
   font-family: var(--font-display);

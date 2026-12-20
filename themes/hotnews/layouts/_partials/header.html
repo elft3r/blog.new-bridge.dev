@@ -10,6 +10,17 @@
       </button>
     </span>
   </div>
+  {{- with site.Params.logo }}{{ with resources.Get . }}
+  {{- $light := .Resize "680x webp q85" }}
+  {{- $dark := $light }}
+  {{- with site.Params.logoDark }}{{ with resources.Get . }}{{ $dark = .Resize "680x webp q85" }}{{ end }}{{ end }}
+  <a class="site-logo" href="{{ "/" | relURL }}" tabindex="-1" aria-hidden="true">
+    <img class="logo-light" src="{{ $light.RelPermalink }}" width="{{ div $light.Width 2 }}" height="{{ div $light.Height 2 }}" alt="">
+    {{- if ne $dark.RelPermalink $light.RelPermalink }}
+    <img class="logo-dark" src="{{ $dark.RelPermalink }}" width="{{ div $dark.Width 2 }}" height="{{ div $dark.Height 2 }}" alt="">
+    {{- end }}
+  </a>
+  {{- end }}{{ end }}
   <p class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
   {{- if and site.Params.byline site.Params.author.name }}
   <p class="byline">By {{ site.Params.author.name }}</p>
