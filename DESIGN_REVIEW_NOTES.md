@@ -60,7 +60,10 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   from overlapping.
 - **Finding 9 (images on the front page):** no image for now. A default image will be generated in a separate session;
   tracked in a GitHub issue.
-- **Finding 10 (link style):** only the colour of the dotted underline changed to the accent colour (applied on
-  `hugo-migration`). Thickness, solid vs dotted and the inverted-block hover are open, to revisit later.
+- **Finding 10 (link style):** tried the accent colour for the dotted underline, did not like it, reverted on
+  `hugo-migration` (back to the original link style). Thickness, solid vs dotted and the inverted-block hover are still open.
 - **Finding 11 (dark mode rules):** soften `--rule` in dark mode only (both places in the CSS: the `data-theme="dark"` block
   and the `prefers-color-scheme` block), to a mid-light grey around `#8a857a`. Check a dark-mode before/after render when applying.
+- **Finding 12 (smaller ideas):** follow the recommendations. More space between archive entries: do it.
+  Copy button on code blocks: worth doing (small JavaScript, optional). Pagination / "more by tag": defer until there are
+  around 30 posts.
