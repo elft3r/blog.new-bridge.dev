@@ -1,132 +1,48 @@
-# Tale
+# blog.new-bridge.dev
 
-[![Gem Version](https://badge.fury.io/rb/tale.svg)](https://badge.fury.io/rb/tale)
+Source of [blog.new-bridge.dev](https://blog.new-bridge.dev), built with [Hugo](https://gohugo.io)
+and a newspaper-style theme based on [Hotnews](https://github.com/gitrust/hugo-hotnews) (see `themes/hotnews`).
 
-Tale is a minimal Jekyll theme curated for storytellers. Checkout the demo [here](https://chesterhow.github.io/tale/).
+## Write a post
 
-![Tale screenshot](http://i.imgur.com/pXZrtmo.png)
-
-## Features
-- Easy installation
-- Compatible with GitHub Pages
-- Responsive design (looks just as good on mobile)
-- Syntax highlighting, with the help of Pygments
-- Markdown and HTML text formatting
-- Pagination of posts
-- Sticky posts
-- Tags
-- Excerpt management
-- [Disqus comments (can be enabled if needed)](#enabling-comments)
-
-## Installation
-There are 3 ways to install this theme
-
-1. Install it as a Ruby Gem (for self-hosted sites)
-2. Install it with the `jekyll-remote-theme` plugin (for GitHub Pages hosted sites)
-3. Fork the project directly
-
-### Ruby Gem method
-1. Add this line to your `Gemfile`:
-
-```ruby
-gem "tale"
+```sh
+hugo new content posts/2027-01-15-my-new-post/index.md
 ```
 
-2. Install the theme's gems and dependencies:
+Each post is a folder (page bundle): put images next to `index.md` and reference them
+relatively, e.g. `![Alt text](diagram.png "Optional caption")`. Hugo resizes them to WebP at build time.
 
-```bash
-$ bundle
-```
+Write the post's sections as `# Heading` (one `#`): the page title is the only `<h1>`, and headings inside posts are shifted down one level automatically (`#` becomes `<h2>`, `##` becomes `<h3>`).
 
-3. In `_config.yml` add these lines:
+Tags get their display name from `content/tags/<tag>/_index.md` (for example `aws` is shown as "AWS"). Add a file there for each new tag; without it Hugo capitalises the tag name automatically.
+
+Front matter:
 
 ```yaml
-theme:      tale
-
-permalink:  /:year-:month-:day/:title
-paginate:   5
+title: "My new post"
+date: 2027-01-15
+description: "Short summary (required, max ~160 characters): shown on cards, search, social previews and the feed"
+tags: [platform-engineering, ai]
+draft: true
 ```
 
-Remove any other `theme:` lines.
+## Preview locally
 
-4. Rename `index.md` to `index.html`. Without this, the `jekyll-paginate` gem will not work.
+Requires Hugo **extended** (version pinned in `.github/workflows/hugo.yaml`).
 
-5. In `about.md`, change the `layout:` field to `post`:
-
-```Markdown
-layout: post
+```sh
+hugo server --buildDrafts
 ```
 
-### GitHub Pages method
-1. Add these 2 lines in to your `Gemfile`:
+## Deployment
 
-```ruby
-gem "jekyll-remote-theme"
-gem "jekyll-paginate"
-```
+Every push to `main` builds the site with GitHub Actions and deploys it to GitHub Pages.
+Every pull request gets a preview on Cloudflare Pages (`pr-<number>.blog-new-bridge-dev.pages.dev`,
+drafts and future posts included, marked noindex). The link is posted as a PR comment and
+the preview is deleted when the PR is closed. This needs the repository secrets
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-2. Install the newly added gems:
+- Settings > Pages > Source: **GitHub Actions**
+- Custom domain: `blog.new-bridge.dev` (set in Settings > Pages)
 
-```bash
-$ bundle
-```
-
-3. In `_config.yml` add these lines:
-
-```yaml
-remote_theme: chesterhow/tale
-
-permalink:    /:year-:month-:day/:title
-paginate:     5
-
-plugins:
-  - jekyll-paginate
-  - jekyll-remote-theme
-```
-
-Remove any other `theme:` or `remote_theme:` lines.
-
-4. Rename `index.md` to `index.html`. Without this, the `jekyll-paginate` gem will not work.
-
-5. In `about.md`, change the `layout:` field to `post`:
-
-```Markdown
-layout: post
-```
-
-### Fork method
-1. Fork this repository
-
-2. Delete the unnecessary files/folders: `CODE_OF_CONDUCT.md`, `LICENSE`, `README.md`, `tale.gemspec`
-
-3. Delete the `baseurl` line in `_config.yml`:
-
-```yaml
-baseurl:  "/tale"   # delete this line
-```
-
-## Usage
-Once you've installed the theme, you're ready to work on your Jekyll site. To start off, I would recommend updating `_config.yml` with your site's details.
-
-To build and serve your site, run:
-
-```bash
-$ bundle exec jekyll serve
-```
-
-And you're all set! Head over to http://127.0.0.1:4000/ to see your site in action.
-
-### Enabling Comments
-Comments are disabled by default. To enable them, look for the following line in `_config.yml` and change `jekyll-tale` to your site's Disqus id.
-
-```yml
-disqus: jekyll-tale
-```
-
-Next, add `comments: true` to the YAML front matter of the posts which you would like to enable comments for.
-
-## Contributing
-Found a bug or have a suggestion? Feel free to create an issue or make a pull request!
-
-## License
-See [LICENSE](https://github.com/chesterhow/tale/blob/master/LICENSE)
+Old Jekyll URLs (`/YYYY-MM-DD/slug`) and the feed (`/feed.xml`) are kept.

@@ -1,0 +1,37 @@
+{{ define "main" }}
+{{- if not .Description }}{{ errorf "Post %q has no description. Add a description (max ~160 characters) to the front matter." .File.Path }}{{ end }}
+<article class="story">
+  <header class="story-header">
+    <h1 class="story-title">{{ .Title }}</h1>
+    <p class="story-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{- with or .Params.author site.Params.author.name }} · {{ . }}{{ end }}
+      · {{ .ReadingTime }} min read
+    </p>
+    {{- with .GetTerms "tags" }}
+    <p class="story-tags">
+      {{- range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end -}}
+    </p>
+    {{- end }}
+    {{- with .Params.originalSource }}
+    <p class="story-origin">Originally published on the <a href="{{ .url }}">{{ .name }}</a></p>
+    {{- end }}
+  </header>
+
+  <div class="story-body">
+    {{ .Content }}
+  </div>
+
+  {{- if or .PrevInSection .NextInSection }}
+  <nav class="story-nav" aria-label="More articles">
+    {{- /* Pages are sorted newest first: PrevInSection is older, NextInSection is newer. */}}
+    {{- with .PrevInSection }}
+    <a class="prev" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>
+    {{- end }}
+    {{- with .NextInSection }}
+    <a class="next" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>
+    {{- end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

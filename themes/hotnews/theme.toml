@@ -1,0 +1,17 @@
+name = "Hotnews (new-bridge edition)"
+license = "MIT"
+licenselink = "https://github.com/gitrust/hugo-hotnews/blob/main/LICENSE"
+description = "A newspaper-style Hugo theme. Based on Hotnews by gitrust, modernised for current Hugo."
+tags = ["newspaper", "blog", "responsive", "dark-mode"]
+features = ["self-hosted fonts", "dark mode", "responsive images", "open graph"]
+min_version = "0.146.0"
+
+[author]
+  name = "Jochen Zehnder"
+  homepage = "https://blog.new-bridge.dev"
+
+[original]
+  name = "Hotnews"
+  author = "gitrust"
+  homepage = "https://github.com/gitrust/hugo-hotnews"
+  repo = "https://github.com/gitrust/hugo-hotnews"

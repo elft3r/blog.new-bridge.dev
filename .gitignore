@@ -1,8 +1,4 @@
-*.gem
-.bundle
+public/
+resources/_gen/
+.hugo_build.lock
 .DS_Store
-.sass-cache
-_site
-Gemfile.lock
-.jekyll-metadata
-.jekyll-cache

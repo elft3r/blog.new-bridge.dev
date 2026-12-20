@@ -1,0 +1,35 @@
+{{- /*
+  Responsive image helper.
+  Params: page (the page), src (path or URL), alt (string), sizes (optional).
+  Page-bundle or assets images are resized to WebP at build time; anything
+  else (remote URLs, SVG, GIF) is rendered as-is.
+*/ -}}
+{{- $page := .page }}
+{{- $src := .src }}
+{{- $alt := .alt | default "" }}
+{{- $sizes := .sizes | default "(max-width: 44rem) 100vw, 42rem" }}
+{{- $img := "" }}
+{{- $u := urls.Parse $src }}
+{{- if not $u.IsAbs }}
+  {{- with or ($page.Resources.Get $u.Path) (resources.Get $u.Path) }}{{ $img = . }}{{ end }}
+{{- end }}
+{{- if and $img (eq $img.ResourceType "image") (not (in (slice "svg" "gif") $img.MediaType.SubType)) }}
+  {{- $set := slice }}
+  {{- $fallback := "" }}
+  {{- range slice 480 800 1200 1600 }}
+    {{- if le . $img.Width }}
+      {{- $r := $img.Resize (printf "%dx webp q80" .) }}
+      {{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) }}
+      {{- if le . 1200 }}{{ $fallback = $r }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- if not $fallback }}
+    {{- $fallback = $img.Process "webp q80" }}
+    {{- $set = slice (printf "%s %dw" $fallback.RelPermalink $fallback.Width) }}
+  {{- end -}}
+  <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ $sizes }}" width="{{ $fallback.Width }}" height="{{ $fallback.Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- else if $img -}}
+  <img src="{{ $img.RelPermalink }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+{{- end -}}

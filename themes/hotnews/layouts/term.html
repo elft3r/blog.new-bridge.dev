@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="frontpage">
+  <h1 class="section-title">{{ .Title }}</h1>
+  <section class="columns">
+    {{- range .Pages }}
+    {{ partial "article-card.html" (dict "page" .) }}
+    {{- end }}
+  </section>
+</div>
+{{ end }}

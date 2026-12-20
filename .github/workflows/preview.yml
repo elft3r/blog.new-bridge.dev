@@ -1,0 +1,150 @@
+# Preview every pull request on Cloudflare Pages (pr-<number>.<project>.pages.dev).
+# Drafts and future-dated posts are included, and previews are marked noindex.
+# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+name: Preview Deployment
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  deployments: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  # Cloudflare Pages project names only allow lowercase letters, digits and dashes
+  CF_PROJECT_NAME: blog-new-bridge-dev
+  HUGO_VERSION: 0.172.4
+
+jobs:
+  deploy-preview:
+    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Hugo (extended)
+        run: |
+          curl -sSLo "${{ runner.temp }}/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          mkdir -p "${{ runner.temp }}/hugo"
+          tar -xzf "${{ runner.temp }}/hugo.tar.gz" -C "${{ runner.temp }}/hugo" hugo
+          echo "${{ runner.temp }}/hugo" >> "${GITHUB_PATH}"
+
+      - name: Build preview
+        # Links are root-relative, so the production baseURL works on the preview domain too.
+        run: hugo build --gc --minify --buildDrafts --buildFuture --environment preview
+
+      - name: Create Cloudflare Pages project if needed
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ env.CF_PROJECT_NAME }} --production-branch=main
+        continue-on-error: true
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          command: pages deploy public --project-name=${{ env.CF_PROJECT_NAME }} --branch=pr-${{ github.event.pull_request.number }}
+
+      - name: Comment preview URL on PR
+        if: steps.deploy.outcome == 'success'
+        uses: actions/github-script@v7
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          ALIAS_URL: https://pr-${{ github.event.pull_request.number }}.${{ env.CF_PROJECT_NAME }}.pages.dev
+        with:
+          script: |
+            const sha = context.payload.pull_request.head.sha.substring(0, 7);
+            const body = [
+              '### Preview Deployment',
+              '',
+              `This PR is deployed for preview (drafts and future posts included):`,
+              '',
+              `- Latest: ${process.env.ALIAS_URL}`,
+              `- This commit (\`${sha}\`): ${process.env.DEPLOYMENT_URL}`,
+              '',
+              `> Last updated: ${new Date().toUTCString()}`,
+            ].join('\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const botComment = comments.find(c =>
+              c.user.type === 'Bot' && c.body.includes('### Preview Deployment')
+            );
+
+            if (botComment) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: botComment.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
+
+  cleanup-preview:
+    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete preview deployments
+        uses: actions/github-script@v7
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH_ALIAS: pr-${{ github.event.pull_request.number }}
+        with:
+          script: |
+            const baseUrl = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/pages/projects/${process.env.CF_PROJECT_NAME}/deployments`;
+            const headers = {
+              'Authorization': `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
+              'Content-Type': 'application/json',
+            };
+
+            // The Pages deployments API does not support per_page, so walk all pages
+            const deployments = [];
+            let page = 1;
+            while (true) {
+              const res = await fetch(`${baseUrl}?page=${page}`, { headers });
+              if (!res.ok) {
+                core.warning(`Failed to list deployments on page ${page}: ${res.status}`);
+                break;
+              }
+              const data = await res.json();
+              deployments.push(...(Array.isArray(data.result) ? data.result : []));
+              const info = data.result_info;
+              if (!info || typeof info.total_pages !== 'number' || page >= info.total_pages) break;
+              page += 1;
+            }
+
+            const prDeployments = deployments.filter(
+              d => d.deployment_trigger?.metadata?.branch === process.env.BRANCH_ALIAS
+            );
+            core.info(`Found ${prDeployments.length} deployment(s) for ${process.env.BRANCH_ALIAS}`);
+
+            for (const d of prDeployments) {
+              const del = await fetch(`${baseUrl}/${d.id}?force=true`, { method: 'DELETE', headers });
+              if (del.ok) core.info(`Deleted deployment ${d.id}`);
+              else core.warning(`Failed to delete deployment ${d.id}: ${del.status}`);
+            }

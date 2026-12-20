@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="archive">
+  <h1 class="section-title">{{ .Title }}</h1>
+  {{- with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+  {{- range .Pages.GroupByDate "2006" }}
+  <section>
+    <h2 class="archive-year">{{ .Key }}</h2>
+    <ol class="archive-list">
+      {{- range .Pages }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+</div>
+{{ end }}
