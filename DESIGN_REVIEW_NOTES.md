@@ -67,3 +67,12 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
 - **Finding 12 (smaller ideas):** follow the recommendations. More space between archive entries: do it.
   Copy button on code blocks: worth doing (small JavaScript, optional). Pagination / "more by tag": defer until there are
   around 30 posts.
+
+## Status
+
+All decisions above are applied on `hugo-migration` (commit "Apply design review decisions"), except:
+- Open for later: link thickness / solid underline / hover effect (finding 10); pagination (finding 12, deferred).
+- To revisit: the drop cap, now that the "Originally published" note is gone from the post text.
+- New finding: posts use `# Heading` for sections, so they render several `<h1>` per page (title plus each section).
+  Proposal: a render hook that shifts post headings down one level. Not applied; waiting for a decision.
+- Default image: tracked in issue 3.
