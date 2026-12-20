@@ -7,11 +7,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
 
-permissions:
-  contents: read
-  pull-requests: write
-  issues: write
-  deployments: write
+# Nothing by default; each job asks only for what it needs.
+permissions: {}
 
 concurrency:
   group: preview-${{ github.event.pull_request.number }}
@@ -20,23 +17,25 @@ concurrency:
 env:
   # Cloudflare Pages project names only allow lowercase letters, digits and dashes
   CF_PROJECT_NAME: blog-new-bridge-dev
-  HUGO_VERSION: 0.172.4
 
 jobs:
   deploy-preview:
     if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write   # preview URL comment
+      issues: write          # the comment API is the issues API
+      deployments: write     # wrangler records a GitHub deployment
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Install Hugo (extended)
-        run: |
-          curl -sSLo "${{ runner.temp }}/hugo.tar.gz" \
-            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-          mkdir -p "${{ runner.temp }}/hugo"
-          tar -xzf "${{ runner.temp }}/hugo.tar.gz" -C "${{ runner.temp }}/hugo" hugo
-          echo "${{ runner.temp }}/hugo" >> "${GITHUB_PATH}"
+      - name: Set up Hugo
+        uses: ./.github/actions/setup-hugo
 
       - name: Build preview
         # Links are root-relative, so the production baseURL works on the preview domain too.
@@ -107,6 +106,8 @@ jobs:
   cleanup-preview:
     if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
     steps:
       - name: Delete preview deployments
         uses: actions/github-script@v7

@@ -1,10 +1,18 @@
 # Keep the GitHub Actions used by the workflows up to date.
-# The Hugo version is pinned in HUGO_VERSION in .github/workflows/*.yml and is bumped by hand.
+# The Hugo version is pinned in .github/actions/setup-hugo/action.yml and is bumped by hand.
 version: 2
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
+      - /.github/actions/*
     schedule:
       interval: weekly
+    # Wait a week after a release, so a compromised or broken version is caught before it reaches us
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]

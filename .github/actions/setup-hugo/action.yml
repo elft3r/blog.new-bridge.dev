@@ -1,0 +1,32 @@
+# Install Hugo extended and check the download against the checksum file of the release.
+# The Hugo version is pinned here, in one place, for every workflow. Bump it by hand
+# (Dependabot does not track it) and keep README.md in step.
+name: Set up Hugo
+description: Install a pinned, checksum-verified Hugo extended
+
+inputs:
+  version:
+    description: Hugo version, without the leading v
+    default: "0.172.4"
+
+runs:
+  using: composite
+  steps:
+    - name: Install Hugo extended ${{ inputs.version }}
+      shell: bash
+      env:
+        HUGO_VERSION: ${{ inputs.version }}
+        DEST: ${{ runner.temp }}/hugo
+      run: |
+        set -euo pipefail
+        base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
+        tarball="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+        mkdir -p "${DEST}"
+        cd "${DEST}"
+        curl -sSfLO "${base}/${tarball}"
+        curl -sSfLO "${base}/hugo_${HUGO_VERSION}_checksums.txt"
+        grep " ${tarball}\$" "hugo_${HUGO_VERSION}_checksums.txt" | sha256sum --check --strict
+        tar -xzf "${tarball}" hugo
+        rm -f "${tarball}" "hugo_${HUGO_VERSION}_checksums.txt"
+        echo "${DEST}" >> "${GITHUB_PATH}"
+        "${DEST}/hugo" version
