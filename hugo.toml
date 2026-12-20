@@ -73,7 +73,7 @@ enableRobotsTXT = true
     weight = 2
   [[menus.main]]
     name = "Talks"
-    pageRef = "/presentations"
+    pageRef = "/talks"
     weight = 3
   [[menus.main]]
     name = "About"
