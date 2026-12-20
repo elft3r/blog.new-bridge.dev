@@ -232,6 +232,8 @@ figure { margin: 2rem 0; }
 figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 figure figcaption { text-align: center; }
 figcaption { margin-top: 0.5rem; font-size: 0.85rem; font-style: italic; color: var(--ink-soft); }
+figure.figure-portrait { float: right; width: 13rem; margin: 0.35rem 0 1rem 1.5rem; }
+@media (max-width: 40rem) { figure.figure-portrait { float: none; width: 55%; margin: 0 auto 1.5rem; } }
 
 hr { border: 0; border-top: 1px solid var(--rule-soft); margin: 2.5rem 0; }
 

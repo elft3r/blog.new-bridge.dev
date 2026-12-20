@@ -4,6 +4,8 @@ url: /about/
 description: "Who writes The New Bridge, where the name comes from, and why this blog is about crossing from the old world of IT to the new."
 ---
 
+{{< figure src="portrait.jpg" alt="Portrait of Jochen Zehnder" class="portrait" >}}
+
 Hi, I'm Jochen. I live in Zurich, Switzerland, and I lead an engineering team
 for public cloud services. We help banks and insurance companies run their
 platforms in the cloud.
