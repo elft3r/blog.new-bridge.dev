@@ -62,3 +62,5 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
   tracked in a GitHub issue.
 - **Finding 10 (link style):** only the colour of the dotted underline changed to the accent colour (applied on
   `hugo-migration`). Thickness, solid vs dotted and the inverted-block hover are open, to revisit later.
+- **Finding 11 (dark mode rules):** soften `--rule` in dark mode only (both places in the CSS: the `data-theme="dark"` block
+  and the `prefers-color-scheme` block), to a mid-light grey around `#8a857a`. Check a dark-mode before/after render when applying.
