@@ -10,7 +10,20 @@
     return root.getAttribute('data-theme') || (system.matches ? 'dark' : 'light');
   }
 
+  // Browser toolbar colour (meta theme-color): by default each tag follows the
+  // system setting through its media query; a manual choice overrides both.
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+
+  function renderThemeColor() {
+    var chosen = root.getAttribute('data-theme');
+    metas.forEach(function (meta) {
+      var own = meta.media.indexOf('dark') !== -1 ? 'dark' : 'light';
+      meta.setAttribute('content', meta.getAttribute('data-' + (chosen || own)));
+    });
+  }
+
   function render() {
+    renderThemeColor();
     var dark = current() === 'dark';
     var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
     button.setAttribute('aria-pressed', String(dark));

@@ -9,6 +9,21 @@
       </button>
     </span>
   </div>
+  {{- /* Logo above the title, as a cached file. An SVG is used as a CSS mask and
+       painted in the ink colour, so it follows light and dark mode; other
+       images are shown as they are. */}}
+  {{- with site.Params.logo }}{{ with resources.Get . }}
+  {{- $logo := . | fingerprint }}
+  <a class="site-logo" href="{{ "/" | relURL }}" tabindex="-1" aria-hidden="true">
+    {{- if eq .MediaType.SubType "svg" }}
+    {{- $box := split (index (findRESubmatch `viewBox="([^"]+)"` .Content 1) 0 1) " " }}
+    <span class="site-logo-mask" style="--logo: url('{{ $logo.RelPermalink }}'); aspect-ratio: {{ index $box 2 }} / {{ index $box 3 }}"></span>
+    {{- else }}
+    {{- $img := .Resize "680x webp q85" }}
+    <img src="{{ $img.RelPermalink }}" width="{{ div $img.Width 2 }}" height="{{ div $img.Height 2 }}" alt="">
+    {{- end }}
+  </a>
+  {{- end }}{{ end }}
   {{- if .IsHome }}
   <h1 class="site-title"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></h1>
   {{- else }}
