@@ -23,9 +23,12 @@
   {{- end }}
 
   <!-- Favicons -->
-  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+  {{- /* The .ico is marked 32x32 (not "any") so browsers that support SVG pick
+       favicon.svg, which switches to light lines in dark mode. */}}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 
   <!-- Styles: fonts are self-hosted, no third-party requests -->
   <link rel="preload" href="{{ "fonts/playfair-display-latin-900-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
