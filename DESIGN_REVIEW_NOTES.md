@@ -31,3 +31,18 @@ orange accent, ~70 character measure) is good. These are the improvements to wor
 11. Dark mode: `--rule` equals the ink colour, so the double rules are very bright. Soften them.
 12. Smaller ideas: more spacing between archive entries, a copy button on code blocks, pagination or
     "more by tag" once there are more posts.
+
+## Decisions so far (not yet applied in code unless marked)
+
+- **Finding 1 (grid):** applied on `hugo-migration`.
+- **Finding 2 (justified text):**
+  - Cards: variant B = justified + `hyphens: auto` + `text-wrap: pretty`, card minimum width 20rem.
+  - Article body: justify normal paragraphs only (`.story-body > p`, not lists, quotes, captions or tables) at all widths,
+    with `hyphens: auto`, `text-wrap: pretty` and `hyphenate-limit-chars`.
+  - Content fix needed: add a blank line before/after images in posts, otherwise the line before an image is
+    stretched when justified (seen in "Blog setup: Domain Name").
+  - Lead summary: unchanged (centred).
+- **Finding 3 (summaries):** descriptions already added. Remove the space before the ellipsis in the fallback summary.
+  Fail the build when a published post has no `description` (`errorf` in the single-post template; drafts are exempt).
+- **"I wrote this post originally for…" note (5 posts):** move to front matter (`originalSource: {name, url}`) and render it
+  from the template. Keep our own URL as canonical (no canonical link to the original).
