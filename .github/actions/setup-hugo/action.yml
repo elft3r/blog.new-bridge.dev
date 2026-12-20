@@ -17,7 +17,8 @@ runs:
       env:
         HUGO_VERSION: ${{ inputs.version }}
         DEST: ${{ runner.temp }}/hugo
-      run: |
+      # Adds a fixed path under runner.temp to GITHUB_PATH; nothing comes from PR input.
+      run: | # zizmor: ignore[github-env]
         set -euo pipefail
         base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
         tarball="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
