@@ -12,43 +12,38 @@ platforms in the cloud.
 
 ## Why "The New Bridge"
 
-I grew up in the countryside. Next to our home were a bridge, a bus stop and a
-restaurant. All three had the same name: _Neue Brücke_, the new bridge. When I
-started this blog, I named it after that place.
+I grew up in the countryside, next to a bridge called _Neue Brücke_, German for
+"new bridge". The bus stop and the restaurant beside it are named after the
+bridge. This blog is too.
 
-Over time, the name took on a second meaning. My whole career has been about
-building bridges between an old world and a new one.
+I also chose the name because it describes my work. I help people cross from the
+old world of IT to the new one. So far, there have been three bridges:
 
 - **From the datacenter to the private cloud.** I started as a software
-  engineer in datacenter automation. We orchestrated and deployed whole SAP
-  landscapes on VMware, with enterprise storage underneath. Later I did the same
-  for Oracle databases. There I got the chance to build a software engineering
-  team from scratch.
+  engineer in datacenter automation. We wrote software that set up whole
+  SAP landscapes, from VMware down to the storage. Later I did the same for
+  Oracle databases. There I got the chance to build a software engineering team
+  from scratch.
 - **From on-premises to the public cloud.** Next, I moved into consulting for
-  DevOps and cloud migrations. I helped many companies in finance and insurance
-  move to AWS. I wore many hats: winning the project, leading it, and writing
-  code with the engineers. Today I do the same work for banks and insurers on
-  Azure, as a team lead.
-- **From the cloud to AI.** We are building the next bridge right now. I use AI
-  every day, for code, for emails and for admin work. I want to find out how my
-  team and my peers can adopt it in a way that helps them. And I'm curious how
-  it will change the way we run platforms and the cloud.
+  DevOps and cloud migrations, mostly on AWS. That is how I got to know the
+  finance and insurance sector. I won projects, led them and worked hands-on
+  with the engineers. Today I do this work as a team lead, with Azure.
+- **From the cloud to AI.** We are building this bridge right now. I use AI at
+  work for coding, emails and admin tasks. I want to learn how my team and my
+  peers need to adapt to make good use of it. I'm also curious how it will
+  change platform and cloud operations.
 
 ## What you'll find here
 
-This blog is about where IT is heading. I want to help people cross the bridge
-to the next phase of our industry. I write about platform engineering, cloud
-and AI, and about the teams that make them work.
-
-The first posts go back to 2019, when this blog ran on a server in my
-apartment. They cover self-hosting, Docker and AWS. Some tools have changed
-since then, but most of the lessons still apply.
+I write about where IT is heading and what I learn along the way. The topics are
+platform engineering, cloud and AI, and the teams that make them work. I hope my
+experience helps you cross your next bridge.
 
 ## Teaching and talks
 
-I also share what I learn in the classroom and on stage. I teach Docker and
-containers in a postgraduate program on cloud computing. I also supervise
-master's theses. You can watch some of my talks on the [Talks](/talks/) page.
+I teach Docker and containers in a postgraduate program on cloud computing. I
+also supervise master's theses. You can watch some of my past talks on the
+[Talks](/talks/) page.
 
 ## Get in touch
 
