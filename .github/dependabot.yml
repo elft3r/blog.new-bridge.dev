@@ -13,6 +13,9 @@ updates:
       default-days: 7
     commit-message:
       prefix: "ci"
+    # Patch and minor updates come as one PR, which merges itself once the build passes
+    # (.github/workflows/dependabot-auto-merge.yml). Each major update gets its own PR to review.
     groups:
-      actions:
+      actions-minor-patch:
         patterns: ["*"]
+        update-types: [minor, patch]

@@ -60,5 +60,15 @@ The GitHub settings behind this (ruleset, merge options, enabled features (issue
 reporting, read-only Actions token, code scanning) are applied by `scripts/configure-repo.sh`.
 Run it once as a repository admin with the GitHub CLI; the ruleset itself is in `.github/rulesets/main.json`.
 
-Dependabot opens a weekly pull request for GitHub Actions updates. Hugo is bumped by hand
+Third-party actions are pinned to commit SHAs (`uses: owner/action@<sha> # vX.Y.Z`), so a moved tag can't
+change what runs. Dependabot opens a weekly pull request that updates the SHA and the version comment together,
+once a release is at least 7 days old (security updates come at once):
+
+- **Patch and minor updates** come grouped in one PR that merges itself (squash) once the build check passes
+  (`.github/workflows/dependabot-auto-merge.yml`).
+- **Major updates** get one PR each and wait for you: check the release notes for breaking changes.
+
+A merge done by auto-merge doesn't start the deploy workflow (GitHub doesn't start workflows from its own
+token's actions). That's fine for action updates, which don't change the site: the next merge deploys with them.
+To deploy at once, run **Actions > Deploy Hugo site to Pages > Run workflow**. Hugo is bumped by hand
 in `.github/actions/setup-hugo/action.yml`.
