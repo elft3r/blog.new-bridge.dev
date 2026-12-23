@@ -12,6 +12,10 @@ hugo new content posts/2027-01-15-my-new-post/index.md
 Each post is a folder (page bundle): put images next to `index.md` and reference them
 relatively, e.g. `![Alt text](diagram.png "Optional caption")`. Hugo resizes them to WebP at build time.
 
+Images don't need to be optimized by hand, but keep the source reasonable: at most about 1600 px wide
+(larger sizes are never served) and without location data. For a small portrait floated next to the text,
+use `{{< figure src="portrait.jpg" alt="..." class="portrait" >}}` (see the About page).
+
 Write the post's sections as `# Heading` (one `#`): the page title is the only `<h1>`, and headings inside posts are shifted down one level automatically (`#` becomes `<h2>`, `##` becomes `<h3>`).
 
 Tags get their display name from `content/tags/<tag>/_index.md` (for example `aws` is shown as "AWS"). Add a file there for each new tag; without it Hugo capitalises the tag name automatically.

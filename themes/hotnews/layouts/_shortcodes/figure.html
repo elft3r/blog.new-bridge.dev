@@ -1,6 +1,12 @@
-{{- /* Usage: {{< figure src="image.png" alt="Description" caption="Optional caption" >}} */ -}}
-<figure>
-  {{ partial "img.html" (dict "page" .Page "src" (.Get "src") "alt" (.Get "alt")) }}
+{{- /*
+  Usage: {{< figure src="image.png" alt="Description" caption="Optional caption" >}}
+  Optional: class="portrait" floats a small image to the right of the text
+  and serves a smaller image size to match.
+*/ -}}
+{{- $class := .Get "class" }}
+{{- $sizes := cond (eq $class "portrait") "(max-width: 40rem) 55vw, 13rem" "" }}
+<figure{{ with $class }} class="figure-{{ . }}"{{ end }}>
+  {{ partial "img.html" (dict "page" .Page "src" (.Get "src") "alt" (.Get "alt") "sizes" $sizes) }}
   {{- with .Get "caption" }}
   <figcaption>{{ . | markdownify }}</figcaption>
   {{- end }}
