@@ -21,17 +21,19 @@ old world of IT to the new one. So far, there have been three bridges:
 
 - **From the datacenter to the private cloud.** I started as a software
   engineer in datacenter automation, writing software that set up whole SAP
-  landscapes, from VMware down to the storage. Later I did the same for Oracle
-  databases, where I got the chance to build a software engineering team from
-  scratch.
+  landscapes. It covered every layer, from the storage, the hypervisor and the
+  network up to the application. Later I did the same for Oracle databases,
+  mainly on Solaris and SPARC servers, where I got the chance to build a
+  software engineering team from scratch.
 - **From on-premises to the public cloud.** Next, I moved into consulting for
   DevOps and cloud migrations, mostly on AWS, which is how I got to know the
   finance and insurance sector. I won projects, led them and worked hands-on
   with the engineers. Today I do this work as a team lead, with Azure.
 - **From the cloud to AI.** We are building this bridge right now. I use AI at
-  work for coding, emails and admin tasks, and I want to learn how my team and
-  my peers need to adapt to make good use of it. I'm also curious how it will
-  change platform and cloud operations.
+  work for coding, emails and admin tasks. In my private life, it helps me
+  manage this blog and the systems behind it. I want to learn how my team and my
+  peers need to adapt to make good use of it, and I'm curious how it will change
+  platform and cloud operations.
 
 ## What you'll find here
 
