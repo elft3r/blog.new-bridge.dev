@@ -23,8 +23,8 @@ old world of IT to the new one. So far, there have been three bridges:
   engineer in datacenter automation, writing software that set up whole SAP
   landscapes. It covered every layer, from the storage, the hypervisor and the
   network up to the application. Later I did the same for Oracle databases,
-  mainly on Solaris and SPARC servers, where I got the chance to build a
-  software engineering team from scratch.
+  mainly on Solaris and SPARC servers. During that time, I also got the chance
+  to build a software engineering team from scratch.
 - **From on-premises to the public cloud.** Next, I moved into consulting for
   DevOps and cloud migrations, mostly on AWS, which is how I got to know the
   finance and insurance sector. I won projects, led them and worked hands-on
