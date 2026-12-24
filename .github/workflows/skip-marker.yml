@@ -1,11 +1,12 @@
 ---
 # Fails when the pull request's title or description would make GitHub skip the deploy after
 # the merge. The check itself lives in elft3r/elft3r. "skip-marker / check" is required.
+# To merge anyway, put the label "allow-skip" on the pull request.
 name: Skip marker
 
 on: # yamllint disable-line rule:truthy
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
 
 permissions: {}
 
