@@ -1,0 +1,18 @@
+---
+# Fails when the pull request's title or description would make GitHub skip the deploy after
+# the merge. The check itself lives in elft3r/elft3r. "skip-marker / check" is required.
+name: Skip marker
+
+on: # yamllint disable-line rule:truthy
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+concurrency:
+  group: skip-marker-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  skip-marker:
+    uses: elft3r/elft3r/.github/workflows/skip-marker.yml@main
