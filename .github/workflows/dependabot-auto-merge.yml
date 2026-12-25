@@ -1,5 +1,5 @@
 # Turn on auto-merge for Dependabot's patch and minor updates. GitHub then squash-merges
-# the PR once the required "build" check passes. Major updates are left for a person.
+# the PR once the required checks pass. Major updates are left for a person.
 # This job never checks out or runs code from the pull request.
 name: Dependabot auto-merge
 
