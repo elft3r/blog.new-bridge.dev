@@ -1,6 +1,8 @@
-# Preview every pull request on Cloudflare Pages (pr-<number>.<project>.pages.dev).
+# Preview every pull request on Cloudflare Pages.
 # Drafts and future-dated posts are included, and previews are marked noindex.
-# Needs repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Deploy, comment and cleanup live in elft3r/elft3r, shared with my other repositories.
+# The preview needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, both as Actions secrets
+# and as Dependabot secrets.
 name: Preview Deployment
 
 on:
@@ -14,25 +16,14 @@ concurrency:
   group: preview-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
-env:
-  # Cloudflare Pages project names only allow lowercase letters, digits and dashes
-  CF_PROJECT_NAME: blog-new-bridge-dev
-
 jobs:
-  deploy-preview:
-    # Not for forks (no secrets) or Dependabot (its runs only get Dependabot secrets, and action
-    # updates don't change the site).
-    if: >-
-      github.event.action != 'closed'
-      && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
-      && github.event.pull_request.user.login != 'dependabot[bot]'
+  # Not named "build": that is the required check from build.yml, the production build.
+  build-preview:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: write   # preview URL comment
-      issues: write          # the comment API is the issues API
-      deployments: write     # wrangler records a GitHub deployment
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,111 +37,25 @@ jobs:
         # Links are root-relative, so the production baseURL works on the preview domain too.
         run: hugo build --gc --minify --buildDrafts --buildFuture --environment preview
 
-      - name: Create Cloudflare Pages project if needed
-        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+      - name: Upload site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages project create ${{ env.CF_PROJECT_NAME }} --production-branch=main
-        continue-on-error: true
+          name: site
+          path: public
+          retention-days: 1
 
-      - name: Deploy to Cloudflare Pages
-        id: deploy
-        uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy public --project-name=${{ env.CF_PROJECT_NAME }} --branch=pr-${{ github.event.pull_request.number }}
-
-      - name: Comment preview URL on PR
-        if: steps.deploy.outcome == 'success'
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
-        env:
-          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
-          ALIAS_URL: https://pr-${{ github.event.pull_request.number }}.${{ env.CF_PROJECT_NAME }}.pages.dev
-        with:
-          script: |
-            const sha = context.payload.pull_request.head.sha.substring(0, 7);
-            const body = [
-              '### Preview Deployment',
-              '',
-              `This PR is deployed for preview (drafts and future posts included):`,
-              '',
-              `- Latest: ${process.env.ALIAS_URL}`,
-              `- This commit (\`${sha}\`): ${process.env.DEPLOYMENT_URL}`,
-              '',
-              `> Last updated: ${new Date().toUTCString()}`,
-            ].join('\n');
-
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const botComment = comments.find(c =>
-              c.user.type === 'Bot' && c.body.includes('### Preview Deployment')
-            );
-
-            if (botComment) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: botComment.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
-
-  cleanup-preview:
-    if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.event.pull_request.base.repo.full_name
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions: {}
-    steps:
-      - name: Delete preview deployments
-        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          BRANCH_ALIAS: pr-${{ github.event.pull_request.number }}
-        with:
-          script: |
-            const baseUrl = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/pages/projects/${process.env.CF_PROJECT_NAME}/deployments`;
-            const headers = {
-              'Authorization': `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
-              'Content-Type': 'application/json',
-            };
-
-            // The Pages deployments API does not support per_page, so walk all pages
-            const deployments = [];
-            let page = 1;
-            while (true) {
-              const res = await fetch(`${baseUrl}?page=${page}`, { headers });
-              if (!res.ok) {
-                core.warning(`Failed to list deployments on page ${page}: ${res.status}`);
-                break;
-              }
-              const data = await res.json();
-              deployments.push(...(Array.isArray(data.result) ? data.result : []));
-              const info = data.result_info;
-              if (!info || typeof info.total_pages !== 'number' || page >= info.total_pages) break;
-              page += 1;
-            }
-
-            const prDeployments = deployments.filter(
-              d => d.deployment_trigger?.metadata?.branch === process.env.BRANCH_ALIAS
-            );
-            core.info(`Found ${prDeployments.length} deployment(s) for ${process.env.BRANCH_ALIAS}`);
-
-            for (const d of prDeployments) {
-              const del = await fetch(`${baseUrl}/${d.id}?force=true`, { method: 'DELETE', headers });
-              if (del.ok) core.info(`Deleted deployment ${d.id}`);
-              else core.warning(`Failed to delete deployment ${d.id}: ${del.status}`);
-            }
+  preview:
+    needs: build-preview
+    # Also runs on "closed", where the build is skipped: the shared workflow then cleans up.
+    if: ${{ !cancelled() && (github.event.action == 'closed' || needs.build-preview.result == 'success') }}
+    permissions:
+      pull-requests: write # preview comment
+      deployments: write # GitHub deployment entry
+    uses: elft3r/elft3r/.github/workflows/pages-preview.yml@bbe3b36b29a1b3c9223d09da0dd8942fa4bad8e8
+    with:
+      project: blog-new-bridge-dev
+      host: blog-new-bridge-dev.pages.dev
+      fixed-url: https://blog-preview.new-bridge.dev
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
