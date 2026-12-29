@@ -51,11 +51,10 @@ jobs:
     permissions:
       pull-requests: write # preview comment
       deployments: write # GitHub deployment entry
-    uses: elft3r/elft3r/.github/workflows/pages-preview.yml@main
+    uses: elft3r/elft3r/.github/workflows/pages-preview.yml@d4fa307e8475667a71b226317c09e32708d5a836
     with:
       project: blog-new-bridge-dev
       host: blog-new-bridge-dev.pages.dev
-      fixed-url: https://blog-preview.new-bridge.dev
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
