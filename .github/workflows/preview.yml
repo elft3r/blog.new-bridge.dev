@@ -51,7 +51,7 @@ jobs:
     permissions:
       pull-requests: write # preview comment
       deployments: write # GitHub deployment entry
-    uses: elft3r/elft3r/.github/workflows/pages-preview.yml@bbe3b36b29a1b3c9223d09da0dd8942fa4bad8e8
+    uses: elft3r/elft3r/.github/workflows/pages-preview.yml@main
     with:
       project: blog-new-bridge-dev
       host: blog-new-bridge-dev.pages.dev
