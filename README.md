@@ -42,9 +42,10 @@ hugo server --buildDrafts
 
 Every push to `main` builds the site with GitHub Actions and deploys it to GitHub Pages.
 Every pull request gets a preview on Cloudflare Pages (`pr-<number>.blog-new-bridge-dev.pages.dev`,
-drafts and future posts included, marked noindex). The link is posted as a PR comment and
-the preview is deleted when the PR is closed. This needs the repository secrets
-`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+drafts and future posts included, marked noindex). The links are posted as a PR comment and
+the preview is deleted when the PR is closed. `blog-preview.new-bridge.dev` always shows the PR
+that was deployed last. The shared workflow `pages-preview.yml` in elft3r/elft3r does all this. It needs
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, both as Actions secrets and as Dependabot secrets.
 
 - Settings > Pages > Source: **GitHub Actions**
 - Custom domain: `blog.new-bridge.dev` (set in Settings > Pages)
@@ -74,5 +75,6 @@ once a release is at least 7 days old (security updates come at once):
 
 A merge done by auto-merge doesn't start the deploy workflow (GitHub doesn't start workflows from its own
 token's actions). That's fine for action updates, which don't change the site: the next merge deploys with them.
-To deploy at once, run **Actions > Deploy Hugo site to Pages > Run workflow**. Hugo is bumped by hand
+To deploy at once, run **Actions > Deploy Hugo site to Pages > Run workflow**. For the same reason
+the preview of such a PR is not deleted. Hugo is bumped by hand
 in `.github/actions/setup-hugo/action.yml`.
