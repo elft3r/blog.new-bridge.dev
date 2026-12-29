@@ -43,8 +43,8 @@ hugo server --buildDrafts
 Every push to `main` builds the site with GitHub Actions and deploys it to GitHub Pages.
 Every pull request gets a preview on Cloudflare Pages (`pr-<number>.blog-new-bridge-dev.pages.dev`,
 drafts and future posts included, marked noindex). The links are posted as a PR comment and
-the preview is deleted when the PR is closed. `blog-preview.new-bridge.dev` always shows the PR
-that was deployed last. The shared workflow `pages-preview.yml` in elft3r/elft3r does all this. It needs
+the preview is deleted when the PR is closed.
+The shared workflow `pages-preview.yml` in elft3r/elft3r does all this. It needs
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, both as Actions secrets and as Dependabot secrets.
 
 - Settings > Pages > Source: **GitHub Actions**
